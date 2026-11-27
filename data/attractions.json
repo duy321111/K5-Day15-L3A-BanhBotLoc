@@ -268,6 +268,7 @@
     "senior_friendly": true,
     "tags": ["food", "family", "indoor"],
     "extra_fee_vnd": 180000,
+    "extra_fee_child_vnd": 120000,
     "status": "open",
     "notes": "Chi phí tham khảo 180.000đ/người lớn, 120.000đ/trẻ em (chưa gồm trong vé cổng)."
   },
