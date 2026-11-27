@@ -1,0 +1,25 @@
+{
+  "2026-12-01": {
+    "summary": "Nắng đẹp, trưa nắng gắt 11:30-14:00 (34°C)",
+    "slots": [
+      {"start": "09:00", "end": "11:30", "condition": "sunny_mild", "outdoor_allowed": true, "note": "Mát mẻ, đẹp để đi khu ngoài trời."},
+      {"start": "11:30", "end": "14:00", "condition": "hot_sun", "outdoor_allowed": true, "note": "Nắng gắt 34°C, ưu tiên khu trong nhà có điều hòa."},
+      {"start": "14:00", "end": "19:30", "condition": "sunny_mild", "outdoor_allowed": true, "note": "Dịu nắng, đẹp cho công viên nước và Show ONCE."}
+    ]
+  },
+  "2026-12-02": {
+    "summary": "Sáng nắng, mưa rào 13:30-16:00",
+    "slots": [
+      {"start": "09:00", "end": "13:30", "condition": "sunny_mild", "outdoor_allowed": true, "note": "Trời khô ráo, đi được trò ngoài trời."},
+      {"start": "13:30", "end": "16:00", "condition": "rain", "outdoor_allowed": false, "note": "Mưa rào: tạm ngưng trò ngoài trời và show ngoài trời, chuyển sang Cung điện Hải Vương / Thế giới Diệu Kỳ trong nhà."},
+      {"start": "16:00", "end": "19:30", "condition": "cloudy", "outdoor_allowed": true, "note": "Tạnh mưa, Show ONCE diễn ra bình thường."}
+    ]
+  },
+  "2026-12-03": {
+    "summary": "Sáng-trưa nắng nhẹ, giông bão mạnh 16:30-19:30",
+    "slots": [
+      {"start": "09:00", "end": "16:30", "condition": "sunny_mild", "outdoor_allowed": true, "note": "Hoạt động bình thường."},
+      {"start": "16:30", "end": "19:30", "condition": "storm", "outdoor_allowed": false, "note": "Giông gió mạnh: đóng toàn bộ trò ngoài trời (bao gồm Đu quay khổng lồ) và huỷ Show ONCE."}
+    ]
+  }
+}

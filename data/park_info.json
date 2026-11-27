@@ -1,0 +1,65 @@
+{
+  "park_name": "VinWonders Phú Quốc (Bản mô phỏng chạy thử)",
+  "reference_date": "2026-11-27",
+  "seed": 20261127,
+  "open_time": "09:00",
+  "close_time": "19:30",
+  "zones": [
+    "Đại lộ Châu Âu",
+    "Thế giới Diệu Kỳ",
+    "Thế giới Phiêu Lưu",
+    "Thế giới Lốc Xoáy",
+    "Làng Bí Mật",
+    "Cung điện Hải Vương"
+  ],
+  "ticket_prices_vnd": {
+    "adult_ge_140cm": 950000,
+    "child_100_139cm": 710000,
+    "senior_ge_60": 710000,
+    "child_under_100cm": 0
+  },
+  "optional_and_extra_fees_vnd": {
+    "locker_waterpark": {
+      "price_vnd": 100000,
+      "unit": "tu_do",
+      "required_if_zone": "Thế giới Lốc Xoáy",
+      "note": "Tủ gửi đồ công viên nước (chưa bao gồm trong vé cổng)."
+    },
+    "waterpark_sunbed": {
+      "price_vnd": 200000,
+      "unit": "ghe",
+      "required_if_zone": null,
+      "note": "Ghế xếp khu công viên nước (tùy chọn)."
+    },
+    "buggy_pass": {
+      "price_vnd": 150000,
+      "unit": "nguoi",
+      "required_if_zone": null,
+      "note": "Xe điện di chuyển nội khu (tùy chọn, khuyên dùng nếu có người lớn tuổi hoặc trẻ dưới 1m)."
+    },
+    "mermaid_vip_seat": {
+      "price_vnd": 250000,
+      "unit": "nguoi",
+      "required_if_zone": null,
+      "note": "Khu ngồi VIP xem show Nàng tiên cá (tùy chọn; khu thường miễn phí nhưng cần đến sớm 15-20 phút)."
+    },
+    "shoe_rental_adventure": {
+      "price_vnd": 50000,
+      "unit": "doi",
+      "required_if_zone": null,
+      "note": "Thuê giày chuyên dụng cho một số trò vận động nếu khách không mang giày kín mũi phù hợp."
+    },
+    "lunch_adult": {
+      "price_vnd": 180000,
+      "unit": "nguoi",
+      "required_if_zone": null,
+      "note": "Ước tính bữa trưa tiêu chuẩn trong khu (nhà hàng/fastfood)."
+    },
+    "lunch_child": {
+      "price_vnd": 120000,
+      "unit": "nguoi",
+      "required_if_zone": null,
+      "note": "Ước tính bữa trưa trẻ em trong khu."
+    }
+  }
+}

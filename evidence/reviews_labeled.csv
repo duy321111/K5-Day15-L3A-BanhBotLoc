@@ -1,0 +1,111 @@
+id,sample,source,date_text,rating,snippet,labels
+L01,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,1,"Giá vé rất cao nhưng nhiều khu bảo trì không chơi được, ví dụ như khu vực công viên nước. Khu bắn súng hỏi cách chơi thì nhân viên bơ luôn.",dong_cua_bao_tri;van_hanh_nhan_vien
+L02,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,1,"Đã mua vé VinWonders cả triệu bao gồm show tiên cá nhưng rào lại, phải bỏ thêm 250k mua vé VIP mới cho vào ngồi xem.",chi_phi_phu_phi
+L03,lowest_1_2_stars,Google Maps VinWonders PQ,5 tháng trước,1,"Nhân viên quầy đồ ăn và hỗ trợ hồ bơi trẻ em thái độ với khách, hỏi áp dụng voucher 200k 2-3 lần không trả lời.",van_hanh_nhan_vien
+L04,lowest_1_2_stars,Google Maps VinWonders PQ,5 tháng trước,1,"Đã mua vé vào cổng tất cả trò chơi mà vào chỗ thủy cung rào ghế lại để bán vé VIP 250k/người.",chi_phi_phu_phi
+L05,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,1,"Thông tin trên app về tour hiển thị 'chưa bao gồm vé vào cổng' rất nhỏ và không rõ ràng, dễ hiểu nhầm là mua gói đó đã đủ vào chơi.",chi_phi_phu_phi
+L06,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,1,"Thất vọng với nhân viên phụ trách dịch vụ tại khu vực cổng ra vào lúc 16:00.",van_hanh_nhan_vien
+L07,lowest_1_2_stars,Google Maps VinWonders PQ,1 tháng trước,1,"Nhân viên thái độ phục vụ không niềm nở, dùng lời đá xoáy khi khách không tham gia trò chơi.",van_hanh_nhan_vien
+L08,lowest_1_2_stars,Google Maps VinWonders PQ,7 tháng trước,1,"Phân biệt đối xử xe đỗ tại khu vực cổng.",van_hanh_nhan_vien
+L09,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Giá vé 950k nhưng các trò chơi lỗi liên tục, xếp hàng rõ dài nhưng đang chơi lại lỗi.",dong_cua_bao_tri;lich_trinh_di_chuyen_thoi_tiet
+L10,lowest_1_2_stars,Google Maps VinWonders PQ,4 tháng trước,1,"Đã mua vé trọn gói xong vào trong dịch vụ đều tính tiền: ghế xếp 235k, khăn tắm 50k, xe di chuyển phải mua gói 150k/người.",chi_phi_phu_phi
+L11,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Nhóm đi chơi rất vui nhưng đánh 1 sao do thái độ của 1 nhân viên dẫn dắt tại show Aladdin lúc 16:30.",van_hanh_nhan_vien
+L12,lowest_1_2_stars,Google Maps VinWonders PQ,4 năm trước,1,"Bãi tắm phải thuê ghế theo giờ, gửi đồ 50-100k, cái gì cũng mắc. Xe bus từ Safari qua VinWonders phải chờ lâu.",chi_phi_phu_phi;lich_trinh_di_chuyen_thoi_tiet;van_hanh_nhan_vien
+L13,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Các trò chơi lỗi liên tục, lèo tèo mấy trò mà khách đông, không xứng đáng giá vé 950k.",dong_cua_bao_tri
+L14,lowest_1_2_stars,Google Maps VinWonders PQ,5 tháng trước,1,"Xe công nghệ đón quay về không được vào cổng chính mà phải đi tìm cả buổi ở bãi đậu xe.",lich_trinh_di_chuyen_thoi_tiet;van_hanh_nhan_vien
+L15,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Vé vào cổng 950k nhưng vào công viên nước ngồi ghế tính 200k, xe điện 200k/khách, quần bơi 450k.",chi_phi_phu_phi
+L16,lowest_1_2_stars,Google Maps VinWonders PQ,4 tháng trước,1,"Nhân viên soát vé không hỗ trợ HDV vào trước đặt vé ăn buffet cho đoàn.",van_hanh_nhan_vien
+L17,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Đến sớm lúc 16:10 chờ suất phim Thảm bay Aladdin 16:30 nhưng gặp sự cố cách xếp chỗ/hướng dẫn của nhân viên.",lich_trinh_di_chuyen_thoi_tiet;van_hanh_nhan_vien
+L18,lowest_1_2_stars,Google Maps VinWonders PQ,5 tháng trước,1,"Free vé trẻ dưới 1m nhưng các trò trẻ em đơn giản nhẹ nhàng lại bắt trẻ trên 1m mới được chơi.",rang_buoc_doi_tuong
+L19,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Trò chơi Thử thách Thần Sấm bắt buộc thuê giày của khu mới được chơi, giày chống trượt mang theo không được dùng.",chi_phi_phu_phi
+L20,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Công viên giải trí ổn nhưng nhà hàng phục vụ không tốt, nhân viên thái độ không thân thiện.",van_hanh_nhan_vien
+L21,lowest_1_2_stars,Google Maps VinWonders PQ,4 tháng trước,1,"Làm ăn bát nháo, không nhiệt tình.",van_hanh_nhan_vien
+L22,lowest_1_2_stars,Google Maps VinWonders PQ,8 tháng trước,1,"Vào Cung điện Hải Vương chen lấn ngột ngạt, đi ra xe điện không bán vé chở ra trong khi nhà có em bé, phải đợi rồi về tay không.",lich_trinh_di_chuyen_thoi_tiet;rang_buoc_doi_tuong
+L23,lowest_1_2_stars,Google Maps VinWonders PQ,1 tháng trước,1,"Chờ đợi rất lâu dù đi vào thứ Ba vắng khách, vận hành chậm và không đúng giờ.",lich_trinh_di_chuyen_thoi_tiet;van_hanh_nhan_vien
+L24,lowest_1_2_stars,Google Maps VinWonders PQ,3 tuần trước,1,"Bực mình trong show buổi tối vì khu phía trước dành cho VIP và bảo vệ liên tục yêu cầu lùi lại.",chi_phi_phu_phi;van_hanh_nhan_vien
+L25,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,1,"Quản lý và phục vụ kém đối với du khách quốc tế và khách có khó khăn về di chuyển, nhiều nhân viên không giao tiếp được tiếng Anh.",rang_buoc_doi_tuong;van_hanh_nhan_vien
+L26,lowest_1_2_stars,Google Maps VinWonders PQ,8 tháng trước,1,"So sánh thấy thua các công viên giải trí châu Âu.",van_hanh_nhan_vien
+L27,lowest_1_2_stars,Google Maps VinWonders PQ,7 tháng trước,1,"Không ai nói tiếng Anh hay ngôn ngữ khác ngoài tiếng Việt.",van_hanh_nhan_vien
+L28,lowest_1_2_stars,Google Maps VinWonders PQ,1 tuần trước,1,"Công viên nước xuống cấp, tủ khóa giá 100.000đ chưa bao gồm trong vé.",chi_phi_phu_phi;van_hanh_nhan_vien
+L29,lowest_1_2_stars,Google Maps VinWonders PQ,2 tuần trước,1,"Không thể tham gia trò chơi nước vì giới hạn cân nặng tối đa 160kg cho 2 người và chỉ 2 trò cho chơi đơn trên phao.",rang_buoc_doi_tuong
+L30,lowest_1_2_stars,Google Maps VinWonders PQ,11 tháng trước,1,"Mua thẻ FastPass nhưng chỉ dùng ở cổng, nhân viên vẫn bắt xếp hàng chung.",chi_phi_phu_phi;van_hanh_nhan_vien
+L31,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Hầu hết nhiều khu trong công viên đóng cửa, vài trò còn mở không đáng trải nghiệm.",dong_cua_bao_tri
+L32,lowest_1_2_stars,Google Maps VinWonders PQ,2 tuần trước,1,"Đồ ăn kém chất lượng gây ngộ độc thực phẩm, nhân viên không xử lý.",van_hanh_nhan_vien
+L33,lowest_1_2_stars,Google Maps VinWonders PQ,10 tháng trước,1,"Mua vé combo Safari + VinWonders 1,5 triệu mà không được thông báo rõ rằng hầu hết điểm tham quan đóng cửa sớm hơn lịch trình chính.",dong_cua_bao_tri;lich_trinh_di_chuyen_thoi_tiet
+L34,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Nhiều khu xuống cấp, 90% cửa hàng xung quanh đóng cửa và thiếu bảo trì.",dong_cua_bao_tri
+L35,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Vé vào cửa giá đầy đủ nhưng không có thông báo một nửa số trò chơi không hoạt động; tàu lượn siêu tốc dừng giữa chừng.",dong_cua_bao_tri
+L36,lowest_1_2_stars,Google Maps VinWonders PQ,4 tháng trước,1,"Nhiều trò chơi cũ kỹ hoặc đã đóng cửa trong chuyến thăm, đôi khi phải xếp hàng chờ rất lâu.",dong_cua_bao_tri;lich_trinh_di_chuyen_thoi_tiet
+L37,lowest_1_2_stars,Google Maps VinWonders PQ,8 tháng trước,1,"Vé đắt nhất mua qua đại lý không bao gồm xe đưa đón phải mua thêm 300k/người; đi cùng người lớn tuổi (80 tuổi) rất bất tiện.",chi_phi_phu_phi;rang_buoc_doi_tuong
+L38,lowest_1_2_stars,Google Maps VinWonders PQ,1 tháng trước,1,"Một nửa trò chơi bị đóng cửa không có cảnh báo; công viên nước có giới hạn trọng lượng 100kg ở nhiều trò.",dong_cua_bao_tri;rang_buoc_doi_tuong
+L39,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,1,"Nhà hàng trong thủy cung không phục vụ theo thứ tự, phải đợi gần 1 tiếng.",van_hanh_nhan_vien
+L40,lowest_1_2_stars,Google Maps VinWonders PQ,1 tháng trước,1,"Thấy người hút thuốc dọc đường đi trong khi đối tượng chính là trẻ em.",van_hanh_nhan_vien
+L41,lowest_1_2_stars,Google Maps VinWonders PQ,1 tháng trước,1,"Mua vé 2 ngày nhưng nhân viên tư vấn sai quy định vào lại cổng.",van_hanh_nhan_vien
+L42,lowest_1_2_stars,Google Maps VinWonders PQ,7 tháng trước,1,"Các khu vực xếp hàng nóng nực ngột ngạt, cơ sở thiếu bảo trì.",lich_trinh_di_chuyen_thoi_tiet;van_hanh_nhan_vien
+L43,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,1,"Lên đu quay lúc 17:45 khi trời quang nhưng đột nhiên nổi giông làm cabin lắc mạnh.",lich_trinh_di_chuyen_thoi_tiet
+L44,lowest_1_2_stars,Google Maps VinWonders PQ,9 tháng trước,1,"Một nửa số điểm tham quan đang sửa chữa, đi bộ 45 phút quanh công viên rất thất vọng.",dong_cua_bao_tri;lich_trinh_di_chuyen_thoi_tiet
+L45,lowest_1_2_stars,Google Maps VinWonders PQ,4 tháng trước,2,"Khu vui chơi ổn nhưng đồ ăn thức uống quá đắt (đĩa cơm 185k) trong khi giá vé đã cao.",chi_phi_phu_phi;van_hanh_nhan_vien
+L46,lowest_1_2_stars,Google Maps VinWonders PQ,2 tháng trước,2,"Chờ xem show ở Cung điện Hải Vương chen lấn cả trẻ em lẫn người lớn, còn bán thêm vé ngồi VIP 250k chiếm chỗ.",chi_phi_phu_phi;lich_trinh_di_chuyen_thoi_tiet
+L47,lowest_1_2_stars,Google Maps VinWonders PQ,5 tháng trước,2,"Thu thêm vé ngồi VIP 250k cho 20 phút xem show thủy cung mà không hề thông báo khi mua vé ngoài cổng.",chi_phi_phu_phi
+L48,lowest_1_2_stars,Google Maps VinWonders PQ,3 tháng trước,2,"Đã mua vé combo nhưng xem show tiên cá phải bỏ thêm 250k/người mua vị trí ngồi, gia đình 10 người tốn thêm 2,5 triệu.",chi_phi_phu_phi
+L49,lowest_1_2_stars,Google Maps VinWonders PQ,5 năm trước,2,"Đa số trò chính chưa hoàn thiện/chưa chơi được nhưng vẫn thu vé 750k.",dong_cua_bao_tri
+L50,lowest_1_2_stars,Google Maps VinWonders PQ,1 năm trước,2,"Khu rất rộng mà không có nhân viên hướng dẫn khách hàng; thái độ phục vụ ở nhà hàng kém.",lich_trinh_di_chuyen_thoi_tiet;van_hanh_nhan_vien
+N01,newest_all_stars,Google Maps VinWonders PQ,13 phút trước,5,"Trải nghiệm tuyệt vời, thích thú với mọi trò chơi và show biểu diễn.",khen_chung_khong_pain
+N02,newest_all_stars,Google Maps VinWonders PQ,1 giờ trước,5,"Kinh nghiệm hay, nhân viên giỏi và nhiệt tình.",khen_chung_khong_pain
+N03,newest_all_stars,Google Maps VinWonders PQ,2 giờ trước,5,"Trải nghiệm tuyệt vời trên tàu lượn siêu tốc.",khen_chung_khong_pain
+N04,newest_all_stars,Google Maps VinWonders PQ,2 giờ trước,5,"Trải nghiệm tuyệt vời; nên dành nhiều thời gian hơn ở công viên nước và công viên mạo hiểm.",lich_trinh_di_chuyen_thoi_tiet
+N05,newest_all_stars,Google Maps VinWonders PQ,2 giờ trước,5,"Trải nghiệm tuyệt vời, không gian rộng thoải mái.",khen_chung_khong_pain
+N06,newest_all_stars,Google Maps VinWonders PQ,2 giờ trước,5,"Chúng tôi sẽ quay lại lần sau.",khen_chung_khong_pain
+N07,newest_all_stars,Google Maps VinWonders PQ,3 giờ trước,5,"Nhà hàng phục vụ rất dễ chịu.",khen_chung_khong_pain
+N08,newest_all_stars,Google Maps VinWonders PQ,3 giờ trước,4,"Ngày tuyệt vời, khu gia đình và nhiều nhà hàng quán cà phê phù hợp mọi thành viên.",khen_chung_khong_pain
+N09,newest_all_stars,Google Maps VinWonders PQ,3 giờ trước,5,"Nhân viên dễ thương, nhiệt tình.",khen_chung_khong_pain
+N10,newest_all_stars,Google Maps VinWonders PQ,3 giờ trước,5,"Cảm ơn VinWonders.",khen_chung_khong_pain
+N11,newest_all_stars,Google Maps VinWonders PQ,3 giờ trước,5,"Đăng ký cho con chương trình hải dương học thiếu nhi, giảng viên rất nhiệt tình.",khen_chung_khong_pain
+N12,newest_all_stars,Google Maps VinWonders PQ,4 giờ trước,5,"Trải nghiệm tuyệt vời với các trò chơi và toàn khu.",khen_chung_khong_pain
+N13,newest_all_stars,Google Maps VinWonders PQ,11 giờ trước,4,"Công viên giải trí tốt. Các trò chơi tốn khá nhiều thời gian dù lượng khách không nhiều.",lich_trinh_di_chuyen_thoi_tiet
+N14,newest_all_stars,Google Maps VinWonders PQ,15 giờ trước,4,"Show diễn nàng tiên cá không thể bỏ lỡ.",khen_chung_khong_pain
+N15,newest_all_stars,Google Maps VinWonders PQ,16 giờ trước,5,"Dành cả ngày có rất nhiều thứ để làm. Hãy chuẩn bị tinh thần tranh giành chỗ trên xe buýt nếu rời đi lúc đóng cửa.",lich_trinh_di_chuyen_thoi_tiet
+N16,newest_all_stars,Google Maps VinWonders PQ,21 giờ trước,5,"Chú ý đến giờ show diễn nàng tiên cá. Xem rất hay, không nên bỏ lỡ.",lich_trinh_di_chuyen_thoi_tiet
+N17,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Không gian tốt và đẹp cho trẻ em chơi các trò chơi điện tử.",khen_chung_khong_pain
+N18,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Mọi thứ đều tuyệt vời.",khen_chung_khong_pain
+N19,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Thật là vui.",khen_chung_khong_pain
+N20,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Công viên quy mô cực rộng, chia nhiều phân khu rõ ràng từ cảm giác mạnh, công viên nước đến thủy cung.",khen_chung_khong_pain
+N21,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Trải nghiệm thú vị và trò chơi hồi hộp.",khen_chung_khong_pain
+N22,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Nhà hàng hải sản tuyệt vời, phục vụ nhiệt tình chu đáo.",khen_chung_khong_pain
+N23,newest_all_stars,Google Maps VinWonders PQ,22 giờ trước,5,"Trải nghiệm rất vui tại công viên nước.",khen_chung_khong_pain
+N24,newest_all_stars,Google Maps VinWonders PQ,23 giờ trước,5,"Cảm ơn VinWonders, thật tuyệt vời.",khen_chung_khong_pain
+N25,newest_all_stars,Google Maps VinWonders PQ,23 giờ trước,5,"Thật tuyệt vời.",khen_chung_khong_pain
+N26,newest_all_stars,Google Maps VinWonders PQ,23 giờ trước,5,"Aladdin.",khen_chung_khong_pain
+N27,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Phục vụ tốt, nhân viên dễ thương.",khen_chung_khong_pain
+N28,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Tuyệt vời.",khen_chung_khong_pain
+N29,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Nhân viên siêu đáng yêu, dễ thương.",khen_chung_khong_pain
+N30,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Trò chơi phấn khích.",khen_chung_khong_pain
+N31,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Sông Viking rất tuyệt.",khen_chung_khong_pain
+N32,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Yêu thích nơi này và buffet thức ăn ngon, phục vụ tuyệt vời.",khen_chung_khong_pain
+N33,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Thật tuyệt vời và dễ chịu.",khen_chung_khong_pain
+N34,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Tốt.",khen_chung_khong_pain
+N35,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Tuyệt vời quá, cảm ơn các nhân viên.",khen_chung_khong_pain
+N36,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Cảm ơn VinWonders.",khen_chung_khong_pain
+N37,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Những khoảnh khắc vui vẻ.",khen_chung_khong_pain
+N38,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Chuyến đi tuyệt vời, nhân viên tốt.",khen_chung_khong_pain
+N39,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Cảm ơn VinWonders.",khen_chung_khong_pain
+N40,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Cảm ơn VinWonders.",khen_chung_khong_pain
+N41,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Nhân viên dễ mến và nhiệt tình giúp đỡ.",khen_chung_khong_pain
+N42,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Nhân viên quá tuyệt vời.",khen_chung_khong_pain
+N43,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,3,"Khu lớn nhưng ở mức trung bình, các hoạt động giải trí chủ yếu dành cho trẻ nhỏ.",rang_buoc_doi_tuong
+N44,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Tuyệt.",khen_chung_khong_pain
+N45,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,2,"Đồ ăn kém chất lượng, trải nghiệm không tốt.",van_hanh_nhan_vien
+N46,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Nên nhanh chân đến khu ngoài trời Thế giới Mạo hiểm ngay khi mở cửa buổi sáng để tránh nắng; buổi trưa vào Thủy cung có điều hòa.",lich_trinh_di_chuyen_thoi_tiet
+N47,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,2,"Tàu lượn siêu tốc Cơn thịnh nộ của Zeus gặp sự cố kỹ thuật khiến khách bị mắc kẹt với thanh chắn ngang người.",dong_cua_bao_tri
+N48,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Chuyến đi thật tuyệt vời, khuyên mọi người nên thử.",khen_chung_khong_pain
+N49,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Công viên giải trí và thủy cung tất cả trong một, thời gian trôi qua rất nhanh.",khen_chung_khong_pain
+N50,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Tốt.",khen_chung_khong_pain
+N51,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,4,"Trải nghiệm tốt cho đến khi nhân viên quát trẻ em lúc xếp hàng chơi lại.",van_hanh_nhan_vien
+N52,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Công viên tuyệt vời.",khen_chung_khong_pain
+N53,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Cực kỳ rộng, đẹp, trò chơi đa dạng.",khen_chung_khong_pain
+N54,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Đội ngũ tuyệt vời và hình ảnh đẹp.",khen_chung_khong_pain
+N55,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Trải nghiệm tuyệt vời.",khen_chung_khong_pain
+N56,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Nhân viên buggy tốt bụng và lịch sự.",khen_chung_khong_pain
+N57,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Đẹp và tốt.",khen_chung_khong_pain
+N58,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Các điểm tham quan tổ chức tốt và cảnh quan hấp dẫn.",khen_chung_khong_pain
+N59,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Ngôi làng chiến binh.",khen_chung_khong_pain
+N60,newest_all_stars,Google Maps VinWonders PQ,1 ngày trước,5,"Được nhân viên phục vụ rất tốt.",khen_chung_khong_pain

@@ -1,0 +1,54 @@
+{
+  "unit": "minutes_walking",
+  "buggy_multiplier": 0.5,
+  "matrix": {
+    "Đại lộ Châu Âu": {
+      "Đại lộ Châu Âu": 0,
+      "Thế giới Diệu Kỳ": 8,
+      "Thế giới Phiêu Lưu": 10,
+      "Thế giới Lốc Xoáy": 14,
+      "Làng Bí Mật": 12,
+      "Cung điện Hải Vương": 15
+    },
+    "Thế giới Diệu Kỳ": {
+      "Đại lộ Châu Âu": 8,
+      "Thế giới Diệu Kỳ": 0,
+      "Thế giới Phiêu Lưu": 7,
+      "Thế giới Lốc Xoáy": 10,
+      "Làng Bí Mật": 9,
+      "Cung điện Hải Vương": 10
+    },
+    "Thế giới Phiêu Lưu": {
+      "Đại lộ Châu Âu": 10,
+      "Thế giới Diệu Kỳ": 7,
+      "Thế giới Phiêu Lưu": 0,
+      "Thế giới Lốc Xoáy": 8,
+      "Làng Bí Mật": 8,
+      "Cung điện Hải Vương": 12
+    },
+    "Thế giới Lốc Xoáy": {
+      "Đại lộ Châu Âu": 14,
+      "Thế giới Diệu Kỳ": 10,
+      "Thế giới Phiêu Lưu": 8,
+      "Thế giới Lốc Xoáy": 0,
+      "Làng Bí Mật": 7,
+      "Cung điện Hải Vương": 9
+    },
+    "Làng Bí Mật": {
+      "Đại lộ Châu Âu": 12,
+      "Thế giới Diệu Kỳ": 9,
+      "Thế giới Phiêu Lưu": 8,
+      "Thế giới Lốc Xoáy": 7,
+      "Làng Bí Mật": 0,
+      "Cung điện Hải Vương": 8
+    },
+    "Cung điện Hải Vương": {
+      "Đại lộ Châu Âu": 15,
+      "Thế giới Diệu Kỳ": 10,
+      "Thế giới Phiêu Lưu": 12,
+      "Thế giới Lốc Xoáy": 9,
+      "Làng Bí Mật": 8,
+      "Cung điện Hải Vương": 0
+    }
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "S01",
+    "name": "Biểu diễn Nàng tiên cá (Suất 1)",
+    "zone": "Cung điện Hải Vương",
+    "start_time": "14:00",
+    "end_time": "14:20",
+    "arrive_early_min": 15,
+    "indoor": true,
+    "cancel_on_rain": false,
+    "cancel_on_storm": false,
+    "vip_fee_vnd": 250000,
+    "note": "Khu thường miễn phí trong vé cổng nhưng cần đến trước 15 phút để tránh chen lấn; khu ngồi VIP thu thêm 250.000đ/người (tùy chọn)."
+  },
+  {
+    "id": "S02",
+    "name": "Chương trình Cho cá ăn",
+    "zone": "Cung điện Hải Vương",
+    "start_time": "15:00",
+    "end_time": "15:15",
+    "arrive_early_min": 10,
+    "indoor": true,
+    "cancel_on_rain": false,
+    "cancel_on_storm": false,
+    "vip_fee_vnd": 0,
+    "note": "Bao gồm trong vé cổng."
+  },
+  {
+    "id": "S03",
+    "name": "Biểu diễn Nàng tiên cá (Suất 2)",
+    "zone": "Cung điện Hải Vương",
+    "start_time": "15:30",
+    "end_time": "15:50",
+    "arrive_early_min": 15,
+    "indoor": true,
+    "cancel_on_rain": false,
+    "cancel_on_storm": false,
+    "vip_fee_vnd": 250000,
+    "note": "Trùng khung giờ với Show Vũ điệu chiến binh Viking (S04)."
+  },
+  {
+    "id": "S04",
+    "name": "Vũ điệu chiến binh Viking",
+    "zone": "Làng Bí Mật",
+    "start_time": "15:30",
+    "end_time": "15:50",
+    "arrive_early_min": 10,
+    "indoor": false,
+    "cancel_on_rain": true,
+    "cancel_on_storm": true,
+    "vip_fee_vnd": 0,
+    "note": "Show ngoài trời, huỷ nếu trời mưa; trùng giờ với S03."
+  },
+  {
+    "id": "S05",
+    "name": "Thảm bay Aladdin (Suất chiều)",
+    "zone": "Thế giới Diệu Kỳ",
+    "start_time": "16:30",
+    "end_time": "16:50",
+    "arrive_early_min": 15,
+    "indoor": true,
+    "cancel_on_rain": false,
+    "cancel_on_storm": false,
+    "vip_fee_vnd": 0,
+    "note": "Trong nhà, hợp gia đình và trẻ em."
+  },
+  {
+    "id": "S06",
+    "name": "Show ONCE (Nhạc nước & Mapping 3D)",
+    "zone": "Đại lộ Châu Âu",
+    "start_time": "18:45",
+    "end_time": "19:05",
+    "arrive_early_min": 20,
+    "indoor": false,
+    "cancel_on_rain": false,
+    "cancel_on_storm": true,
+    "vip_fee_vnd": 0,
+    "note": "Show đỉnh nhất buổi tối tại Quảng trường Phượng Hoàng; huỷ khi có giông bão lớn. Lưu ý xe VinBus rời cổng lúc 19:15-19:30 rất đông."
+  }
+]
