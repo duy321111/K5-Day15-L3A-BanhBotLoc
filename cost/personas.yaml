@@ -1,51 +1,56 @@
-# Mô phỏng chi phí khi dùng thật — điền ở guide bước 4.2.
-# Ôn lại: ngày 13, ngày 1, ngày 14 · lab ngày 13, lab ngày 14.
+# Mô phỏng chi phí khi dùng thật — điền ở guide bước 4.2. Người phụ trách: Nguyễn Trường Thành.
 # Mọi số phải có nguồn (data / phỏng vấn / khảo sát / quy mô khoá có nguồn) hoặc ghi rõ "(tự ước tính)".
 # Chạy: python run.py simulate --try   (10 phiên, kiểm khung — làm trước CP3)
 #       python run.py simulate         (đủ số phiên dưới đây — bản nộp CP4)
-# Thay mọi dòng "(ví dụ)" bằng số và nguồn của nhóm; simulate nhắc nếu còn sót.
+#
+# BẢN NHÁP 27/11 tối — cập nhật trước CP4:
+#   - share / số lượt hỏi: dựa trên khảo sát nguồn 2 (form A n = 21, form B n = 6, evidence/survey/ket-qua.md).
+#   - prices: CHƯA điền — chép từ further-reading/model-prices.md của repo đề (Tâm có bản local),
+#     đúng model Dũng nối trong .env. Còn chữ "(ví dụ)" ở dưới là cố ý để simulate nhắc.
 
 sessions: 50        # số phiên mô phỏng — bản nộp ≥50
 seed: 42            # giữ cố định để chạy lại ra cùng chuỗi phiên
 
-users:              # số người dùng thật nếu đưa vào dùng — 3 kịch bản, ở quy mô thật của sản phẩm
-                    # track A: khoá học · track B–F: người dùng của sản phẩm / nhóm nhắm tới, nguồn công khai có link
-  low: 300
-  base: 700
-  high: 1000
-  source: "(ví dụ) track A — thay bằng số của nhóm. Cơ sở: lớp L3 hơn 700 học viên (README hackathon); thấp, cao: (tự ước tính)"
+# "users" = số gia đình DÙNG trợ lý để lên lịch một ngày VinWonders Phú Quốc trong một tháng.
+# Mốc: Phú Quốc đón gần 7 triệu lượt khách trong 7 tháng đầu năm → ~1 triệu lượt / tháng
+# (Báo Lao Động, https://news.laodong.vn/du-lich/tin-tuc/phu-quoc-don-gan-7-trieu-luot-khach-chi-sau-7-thang-1742886.html, xem 27/11/2026).
+# Số lượt khách riêng của VinWonders không tìm được nguồn công khai → tỉ lệ dưới đây là tự ước tính.
+users:
+  low: 1000         # 0,1% lượt khách Phú Quốc / tháng
+  base: 5000        # 0,5%
+  high: 20000       # 2%
+  source: "Mốc ~1 triệu lượt khách Phú Quốc / tháng: Báo Lao Động (gần 7 triệu lượt trong 7 tháng), link trong comment, xem 27/11/2026. Tỉ lệ dùng trợ lý 0,1% / 0,5% / 2%: (tự ước tính) — chưa có số lượt khách riêng VinWonders và tỉ lệ gia đình có trẻ em."
 
+# Một "phiên" = một lần mở trợ lý để xếp / sửa lịch. Mỗi lượt hỏi = một lần gửi yêu cầu
+# (trợ lý cuối mỗi câu trả lời mời "gửi lại yêu cầu đã sửa", nên sửa lịch = thêm lượt).
 personas:           # ≥3 kiểu người dùng; share cộng lại = 1
-  - name: dung_it
-    share: 0.5              # tỉ lệ người dùng kiểu này
-    uses_per_month: 4       # số phiên / người / tháng
-    turns_per_session: 1    # số lượt hỏi trong một phiên
-    source: "(ví dụ) phỏng vấn P1, P3 — thay bằng nguồn của nhóm"
-  - name: dung_vua
+  - name: xep_mot_lan
+    share: 0.4
+    uses_per_month: 1       # một chuyến, xếp lịch một lần trước khi đi
+    turns_per_session: 2    # gửi yêu cầu + sửa một lần
+    source: "Khảo sát nguồn 2 (evidence/survey/ket-qua.md): form B 2/6 phiếu không phải đổi gì trong ngày (B01, B02); form A 1–2 lần / năm 10/21. Share 0,4 và số lượt hỏi: (tự ước tính)."
+  - name: so_sanh_nhieu_phuong_an
     share: 0.3
-    uses_per_month: 10
-    turns_per_session: 3
-    source: "(ví dụ) khảo sát n = 24, câu 3"
-  - name: dung_nhieu
-    share: 0.2
-    uses_per_month: 20
-    turns_per_session: 5
-    source: "(ví dụ) data/preclass: đếm số lượt / người — cách đếm ở evidence/data-mining.md"
-# Mỗi lượt hỏi lấy ngẫu nhiên một đầu vào trong eval/benchmark.csv (type thuong và kho).
-# Persona hỏi kiểu riêng: thêm vào persona đó
-#     types: [thuong, kho, tu_choi]
-# hoặc
-#     inputs: ["câu hỏi kiểu 1", "câu hỏi kiểu 2"]
+    uses_per_month: 1
+    turns_per_session: 4    # thử nhiều ngân sách / ưu tiên trước khi chốt
+    source: "Khảo sát nguồn 2 (evidence/survey/ket-qua.md): gộp form A + B, 16/27 phiếu mất ≥1 giờ tìm hiểu và xếp lịch → nhiều lần xem lại. Share 0,3 và số lượt hỏi 4: (tự ước tính)."
+  - name: doi_lich_trong_ngay
+    share: 0.3
+    uses_per_month: 2       # xếp trước chuyến + xếp lại trong ngày khi mưa / hàng chờ / trò đóng
+    turns_per_session: 2
+    types: [kho]            # đầu vào khó: mưa, giông, trò bảo trì, thiếu chiều cao
+    source: "Khảo sát form A: khi kế hoạch vỡ giữa ngày, 7/21 (33,3%) tự tra điện thoại tìm điểm thay thế (evidence/survey/ket-qua.md); Traveloka 6/20 review gặp quá rộng / mưa / đóng trò (evidence/data-mining.md). Share 0,3 theo hai tỉ lệ này; số phiên 2: (tự ước tính)."
+# Mỗi lượt hỏi lấy ngẫu nhiên một đầu vào trong eval/benchmark.csv (type thuong và kho, trừ persona có types riêng).
 
 prices:             # USD / 1 triệu token — chép từ further-reading/model-prices.md của repo đề. ≥2 mức model
   - model: gemini-3.1-flash-lite
     input: 0.25
     output: 1.50
-    source: "(ví dụ) https://ai.google.dev/gemini-api/docs/pricing · xem 25/11/2026"
+    source: "(ví dụ) CHƯA ĐIỀN — chép giá đúng model Dũng dùng từ model-prices.md + ngày xem"
   - model: gemini-4-hydrogen
     input: 1.50
     output: 7.50
-    source: "(ví dụ) https://ai.google.dev/gemini-api/docs/pricing · xem 25/11/2026"
+    source: "(ví dụ) CHƯA ĐIỀN — chép giá mức model thứ hai từ model-prices.md + ngày xem"
 
 usd_to_vnd:         # tuỳ chọn: điền thì bản tóm tắt in thêm tiền Việt
   rate:
