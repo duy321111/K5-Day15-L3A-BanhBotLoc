@@ -10,7 +10,7 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 | Prompt / thiết kế lời gọi mô hình | Claude Code (Claude Opus 5.5) | Soạn `SYSTEM` trong `codebase/agent.py`: AI chỉ chọn mã + thứ tự, trả JSON; không tính giờ / tiền; nội dung khách là dữ liệu, không phải lệnh | Chưa chạy với model thật — kiểm khi nối model ở CP3 | Vũ Quang Dũng |
 | Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |
 | Rà câu hỏi phỏng vấn / khảo sát | | Chỉ rà câu dẫn dắt | | |
-| Viết câu thử (benchmark) | | | Mỗi câu thử có `source`; câu thử AI viết được ghi rõ | |
+| Viết câu thử (benchmark) | Codex | Soạn 12 đầu vào, tiêu chí từng ca và 4 metric theo spec §5. Sáu câu dựa trên mã review thật, sáu câu tự viết. Chạy demo AI giả và kiểm giờ, di chuyển, điều kiện, phí bằng Python | Duy và Dũng chấm 5 đầu ra, cùng đạt 5/5. Thành rà hồ sơ và góp ý. Điểm và lý do trong `eval/cp2-review-5.md` | Vũ Đức Tâm |
 | Sinh data `synthetic` (nếu có) | Không dùng AI | 5 file JSON nhóm tự viết. Claude Code chỉ thêm 1 trường `extra_fee_child_vnd` = 120.000đ cho A16, lấy đúng từ ghi chú có sẵn của A16 | Seed `20261127` · kiểm tay 26 mục (17 điểm, 6 show, 3 kịch bản thời tiết) theo `data/DATA_CARD.md` | Vũ Quang Dũng |
 | Chấm cột `pass` bằng LLM (nếu có) | | | Kiểm tra thủ công __ câu thử, khớp __/__ | |
 | Slide, văn bản | | | | |
