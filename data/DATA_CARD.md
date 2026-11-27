@@ -20,7 +20,7 @@
 |---|---|
 | Dùng để làm gì | Nguồn tra cứu cho 5 công cụ của agent (`tra_diem_choi`, `tra_lich_show`, `tra_thoi_tiet`, `uoc_thoi_gian_di`, `kiem_lich_trinh`) · chạy `run.py eval` và `run.py simulate` |
 | Từ đâu | Nhóm tự dựng (`synthetic`) dựa trên thông tin công khai tham khảo của VinWonders Phú Quốc (giờ mở cửa, 6 phân khu, giá vé theo chiều cao, lịch show ONCE / Nàng tiên cá / Cho cá ăn) và các phụ phí/ràng buộc trích từ review thật |
-| Xử lý những bước gì | Chuẩn hoá thành 5 file JSON cấu trúc sạch: `data/park_info.json`, `data/attractions.json`, `data/shows.json`, `data/travel_times.json`, `data/weather.json` |
+| Xử lý những bước gì | Chuẩn hoá thành 5 file JSON cấu trúc sạch: `data/park_info.json`, `data/attractions.json`, `data/shows.json`, `data/travel_times.json`, `data/weather.json` · 27/11: thêm trường `extra_fee_child_vnd` = 120.000đ cho `A16` (lấy đúng từ ghi chú có sẵn của A16) để code tính tiền ăn trẻ em |
 | Số dòng / số đoạn | 17 điểm chơi/ăn uống · 6 show diễn · ma trận đi bộ 6×6 phân khu · 3 kịch bản thời tiết · 7 loại phụ phí |
 | Phiên bản / ngày lấy | 27/11/2026 (seed cố định: `20261127`) |
 | Nhãn | **`synthetic`** (dữ liệu chạy thử, **không phải bằng chứng pain**) |

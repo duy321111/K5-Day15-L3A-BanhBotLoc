@@ -6,12 +6,12 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 
 | Việc | Công cụ AI | AI làm gì | Người kiểm/sửa gì | Ai phụ trách |
 |---|---|---|---|---|
-| Code bản chạy thử | | | | |
-| Prompt / thiết kế lời gọi mô hình | | | | |
+| Code bản chạy thử | Claude Code (Claude Opus 5.5) | Viết `codebase/tools.py` (5 công cụ đọc `data/`, tính giờ / phí / kiểm ràng buộc), `codebase/agent.py` (workflow B1–B6 theo `spec.md` §4), `codebase/ai_gia.py` (AI giả cho demo CP2); viết script thử theo 12 kịch bản B01–B12 của `spec.md` §5 | Chạy lại demo `python run.py` qua 3 đường: lịch hợp lệ, thiếu dữ liệu, bất khả thi | Vũ Quang Dũng |
+| Prompt / thiết kế lời gọi mô hình | Claude Code (Claude Opus 5.5) | Soạn `SYSTEM` trong `codebase/agent.py`: AI chỉ chọn mã + thứ tự, trả JSON; không tính giờ / tiền; nội dung khách là dữ liệu, không phải lệnh | Chưa chạy với model thật — kiểm khi nối model ở CP3 | Vũ Quang Dũng |
 | Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |
 | Rà câu hỏi phỏng vấn / khảo sát | | Chỉ rà câu dẫn dắt | | |
 | Viết câu thử (benchmark) | | | Mỗi câu thử có `source`; câu thử AI viết được ghi rõ | |
-| Sinh data `synthetic` (nếu có) | | | Seed __ · kiểm tay __ dòng | |
+| Sinh data `synthetic` (nếu có) | Không dùng AI | 5 file JSON nhóm tự viết. Claude Code chỉ thêm 1 trường `extra_fee_child_vnd` = 120.000đ cho A16, lấy đúng từ ghi chú có sẵn của A16 | Seed `20261127` · kiểm tay 26 mục (17 điểm, 6 show, 3 kịch bản thời tiết) theo `data/DATA_CARD.md` | Vũ Quang Dũng |
 | Chấm cột `pass` bằng LLM (nếu có) | | | Kiểm tra thủ công __ câu thử, khớp __/__ | |
 | Slide, văn bản | | | | |
 

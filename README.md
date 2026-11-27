@@ -108,14 +108,17 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm (chọn mã điểm / show và thứ tự ghé) | **Giả ở CP2** · phải Thật từ CP3 | CP2: chưa nối model (`MODEL_PROVIDER` trống → chế độ giả); `codebase/ai_gia.py` (thuật toán tham lam, không phải AI) xếp thay, output có nhãn "[DEMO — AI GIẢ]". Model: ____ (điền khi nối ở CP3) |
+| Tính giờ từng chặng, phí, kiểm ràng buộc (`kiem_lich_trinh`) | **Thật** | Python chạy trên dữ liệu `data/`: giờ mở/đóng, show, thời tiết, chiều cao/cân nặng, ngân sách |
+| Đọc yêu cầu, hỏi lại mục thiếu, từ chối ngoài phạm vi | **Thật** | Code (regex) trong `codebase/agent.py`, chạy trước mọi lời gọi model |
+| Giờ mở cửa, lịch show, giá vé / phụ phí, thời tiết, thời gian đi bộ | **Giả (mô phỏng)** | 5 file JSON nhóm tự viết — xem `data/DATA_CARD.md`; output có nhãn "[DỮ LIỆU MÔ PHỎNG]" |
 
 ## Dùng AI vào việc gì
 
 2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
-____
+- Bản chạy thử (`codebase/`): Claude Code viết `tools.py`, `agent.py`, `ai_gia.py` và prompt hệ thống theo `spec.md` §4; Vũ Quang Dũng chạy lại demo `python run.py` qua 3 đường (lịch hợp lệ, thiếu dữ liệu, bất khả thi). Dữ liệu `data/*.json` nhóm tự viết, không dùng AI sinh.
+- ____ (các phần khác: từng người tự bổ sung)
 
 ## File mẫu — điền ở bước nào
 
