@@ -21,6 +21,7 @@ Luật nhóm: cả đoàn đi cùng nhau — một trò chỉ được xếp khi
 import json
 import math
 import os
+import re
 
 from tracing import tool, TOOLS  # noqa: F401  (TOOLS: danh sách công cụ đã đăng ký)
 
@@ -70,6 +71,11 @@ def gio(so_phut):
 def tien(so):
     """1900000 → "1.900.000đ"."""
     return "{:,}".format(int(so)).replace(",", ".") + "đ"
+
+
+def ten_goc_show(ten):
+    """"Biểu diễn Nàng tiên cá (Suất 2)" → "Biểu diễn Nàng tiên cá" — để nhận ra 2 suất của cùng một show."""
+    return re.sub(r"\s*\(Suất[^)]*\)", "", ten).strip()
 
 
 def so_nguoi(yc):
@@ -207,6 +213,7 @@ def kiem_lich_trinh(thu_tu: list, yeu_cau: dict) -> dict:
              "chi_phi": {"dong": [...], "tong": int}, "ve_toi_cong": "HH:MM"}.
             Lỗi kiểm: mã không có thật · lặp mã · đang bảo trì · chiều cao / cân nặng / người lớn tuổi ·
             kết thúc sau giờ đóng cửa · quá giờ về của khách · không kịp có mặt trước show · show bị huỷ ·
+            hai suất của cùng một show (vd S01 + S03 Nàng tiên cá) ·
             trò ngoài trời trong lúc mưa / giông · tổng chi phí vượt ngân sách.
     Tác động ra ngoài: không (chỉ tính toán trên dữ liệu đọc từ data/)."""
     return _kiem(thu_tu, yeu_cau)
@@ -219,7 +226,7 @@ def _kiem(thu_tu, yeu_cau):
     xe = bool(yeu_cau.get("xe_dien"))
     gio_ve = phut(yeu_cau.get("gio_ket_thuc") or "19:30")
     t, khu = phut(yeu_cau.get("gio_bat_dau") or "09:00"), CONG_VAO
-    lich, loi, canh_bao, da_xep, nang_gat = [], [], [], set(), []
+    lich, loi, canh_bao, da_xep, nang_gat, show_da_xem, da_neo = [], [], [], set(), [], {}, 0
 
     for ma in thu_tu:
         ma = str(ma).strip().upper()
@@ -238,12 +245,15 @@ def _kiem(thu_tu, yeu_cau):
             bd = max(toi, phut(a["open_time"]))
             kt = bd + a["wait_min_normal"] + a["duration_min"]
             if kt > phut(a["close_time"]):
-                loi.append({"id": ma, "loi": "kết thúc %s, sau giờ đóng cửa %s" % (gio(kt), a["close_time"])})
+                han = phut(a["close_time"]) - a["wait_min_normal"] - a["duration_min"]
+                loi.append({"id": ma, "loi": "kết thúc %s, sau giờ đóng cửa %s" % (gio(kt), a["close_time"]),
+                            "goi_y": "phải bắt đầu xếp hàng trước %s (hiện %s) — đưa lên sớm hơn hoặc bỏ" % (gio(han), gio(bd))})
             if ngoai_troi:
                 for k in _khung_chong(ngay, bd, kt):
                     if not k["outdoor_allowed"]:
                         loi.append({"id": ma, "loi": "trò ngoài trời nhưng %s lúc %s–%s"
-                                    % ("mưa" if k["condition"] == "rain" else "giông", k["start"], k["end"])})
+                                    % ("mưa" if k["condition"] == "rain" else "giông", k["start"], k["end"]),
+                                    "goi_y": "trong %s–%s chỉ chọn điểm trong nhà" % (k["start"], k["end"])})
                         break
                     if k["condition"] == "hot_sun":
                         nang_gat.append(a["name"])
@@ -254,21 +264,33 @@ def _kiem(thu_tu, yeu_cau):
             if huy:
                 loi.append({"id": ma, "loi": "show bị huỷ do %s" % huy})
                 continue
+            goc = ten_goc_show(s["name"])
+            if goc in show_da_xem:  # mỗi show chỉ xem một suất trong ngày
+                loi.append({"id": ma, "loi": "trùng show: đã xếp %s, cùng là \"%s\" — mỗi show chỉ xem một suất"
+                            % (show_da_xem[goc], goc)})
+                continue
+            show_da_xem[goc] = ma
             loai, ten, khu_moi, ngoai_troi = "show", s["name"], s["zone"], not s["indoor"]
             di = _phut_di(khu, khu_moi, xe)
             toi = t + di
             co_mat = phut(s["start_time"]) - s["arrive_early_min"]
             if toi > co_mat:
-                loi.append({"id": ma, "loi": "không kịp show: tới nơi %s, cần có mặt trước %s"
-                            % (gio(toi), gio(co_mat))})
+                truoc = [m for m in lich[da_neo:] if m["loai"] == "diem"]  # các điểm từ show trước (hoặc giờ vào) tới show này
+                ten_truoc = ", ".join("%s (%s–%s)" % (m["id"], m["bat_dau"], m["ket_thuc"]) for m in truoc) or "không có"
+                loi.append({"id": ma, "loi": "không kịp show: tới nơi %s, cần có mặt trước %s" % (gio(toi), gio(co_mat)),
+                            "goi_y": "trễ %d phút; các điểm đang đặt trước %s: %s — đặt %s TRƯỚC những điểm này "
+                                     "(dời chúng ra SAU show) hoặc bỏ bớt" % (toi - co_mat, ma, ten_truoc, ma)})
             bd, kt = max(toi, co_mat), phut(s["end_time"])
         else:
             loi.append({"id": ma, "loi": "mã không có trong dữ liệu"})
             continue
         if kt > gio_ve:
-            loi.append({"id": ma, "loi": "kết thúc %s, quá giờ về của khách %s" % (gio(kt), gio(gio_ve))})
+            loi.append({"id": ma, "loi": "kết thúc %s, quá giờ về của khách %s" % (gio(kt), gio(gio_ve)),
+                        "goi_y": "vượt %d phút — bỏ điểm này hoặc đổi điểm ngắn hơn" % (kt - gio_ve)})
         lich.append({"id": ma, "loai": loai, "ten": ten, "khu": khu_moi, "di_chuyen": di, "cho": bd - toi,
                      "bat_dau": gio(bd), "ket_thuc": gio(kt), "trong_nha": not ngoai_troi})
+        if loai == "show":
+            da_neo = len(lich)
         da_xep.add(ma)
         t, khu = kt, khu_moi
 
@@ -283,8 +305,10 @@ def _kiem(thu_tu, yeu_cau):
     chi_phi = _chi_phi(lich, yeu_cau)
     ngan_sach = yeu_cau.get("ngan_sach")
     if ngan_sach is not None and chi_phi["tong"] > ngan_sach:
+        co_phi = ["%s %s" % (d["muc"], tien(d["thanh_tien"])) for d in chi_phi["dong"] if not d["muc"].startswith("Vé cổng")]
         loi.append({"id": None, "loi": "tổng chi phí %s vượt ngân sách %s (thiếu %s)"
-                    % (tien(chi_phi["tong"]), tien(ngan_sach), tien(chi_phi["tong"] - ngan_sach))})
+                    % (tien(chi_phi["tong"]), tien(ngan_sach), tien(chi_phi["tong"] - ngan_sach)),
+                    "goi_y": "bỏ bớt mục có phí cho đủ %s: %s" % (tien(chi_phi["tong"] - ngan_sach), "; ".join(co_phi))})
     return {"hop_le": not loi, "lich": lich, "loi": loi, "canh_bao": canh_bao,
             "chi_phi": chi_phi, "ve_toi_cong": gio(ve_cong)}
 

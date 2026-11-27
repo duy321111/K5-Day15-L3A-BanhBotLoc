@@ -81,7 +81,8 @@ def xep_thu_tu(yc, ung_vien, shows):
             if not cho_neo:
                 break
             thu_tu.append(cho_neo[0])
-            ghi_chu[cho_neo[0]] = "show nổi bật trong ngày"
+            ghi_chu[cho_neo[0]] = ("show gia đình ưu tiên" if cho_neo[0] in (yc.get("show_giu") or [])
+                                   else "show nổi bật buổi tối")
             continue
         thu_tu.append(tot[1])
         ghi_chu[tot[1]] = tot[2]
