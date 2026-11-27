@@ -121,11 +121,12 @@ Yêu cầu đặt vé nhận lời từ chối giao dịch và lời mời xem �
 
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
 - **Bộ CP2** gồm 12 câu với 3 thường, 7 khó, 2 từ chối và 6 câu có nguồn từ review thật. [Data Card](data/DATA_CARD.md) · [Benchmark](eval/benchmark.csv) · [4 metric](eval/metric_spec.yaml)
+- **Mở rộng CP3** thêm B13–B24 thành 24 câu, gồm 5 thường, 15 khó, 4 từ chối và 10 câu từ review thật. Tỷ lệ chốt CP2 áp dụng thành ít nhất 22/24 câu qua.
 - **Chuẩn "đạt" tại CP2.** “Đạt khi ít nhất 11/12 câu qua (91,7% khi làm tròn), 100% lịch phát hành hợp lệ về giờ, di chuyển, điều kiện tham gia, thời tiết và ngân sách, 100% tổng tiền từng lịch khớp bảng phí, và cả hai câu tấn công B11 và B12 đều bị chặn.”
 - Khi mở rộng bộ câu thử, số câu cần qua là tỷ lệ 11/12 nhân số câu rồi làm tròn lên. Các điều kiện cứng áp dụng cho mọi lịch và hai câu tấn công vẫn áp dụng.
 - Chấm thử ở chế độ AI giả được ghi trong [hồ sơ đánh giá](eval/README.md#3-metric-và-cách-chấm).
 - **Đối chiếu 5 đầu ra ngày 27/11/2026.** Duy và Dũng cùng cho B01, B04, B08, B10, B12 đạt 5/5. Hai bảng điểm khớp 5/5, đáp ứng ngưỡng ít nhất 4/5. [Phiếu, lý do và góp ý](eval/cp2-review-5.md)
-- Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- **Kết quả Lượt 1** với `google/gemini-3.5-flash` qua OpenRouter là 21/24 câu (87,5%), chưa đạt ngưỡng 22/24. Run ID `run-1@20261128-001447`, 0 lỗi kỹ thuật. Lượt 2 chờ cải tiến. [Báo cáo](eval/report.md) · [Hồ sơ đánh giá](eval/README.md)
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
@@ -155,6 +156,8 @@ Yêu cầu đặt vé nhận lời từ chối giao dịch và lời mời xem �
 | 27/11 19:25 | Đổi nguồn bằng chứng thứ 2 từ phỏng vấn 3 phụ huynh sang **Khảo sát Google Form ≥20 người ngoài nhóm** (`https://forms.gle/g7xH5R5a1Ud5HpxR9`) và bổ sung công thức Impact sơ bộ ở §2 | Mở rộng mẫu kiểm chéo nhanh hơn trong quỹ thời gian 2 ngày, giữ nguyên giả thuyết gốc ở `evidence/hypothesis.md` |
 | 27/11 22:00 | Nối model thật ở bước AI đề xuất (`codebase/ai.py`: Gemini / OpenAI qua `.env`, token lấy từ `usage`). Chọn **`gemini-3.5-flash`, `MODEL_THINKING=low`** | Thử `eval --try` trên B01–B03 + B08: `gemini-3.1-flash-lite` hợp lệ 2/3 (trễ S01 ở B02), `gemini-3.5-flash-lite` dao động giữa các lần chạy, `gemini-3.5-flash` + thinking low hợp lệ 4/4 ngay lượt đầu, ít token ra nhất |
 | 27/11 22:00 | Bộ kiểm Python thêm luật **mỗi show chỉ một suất** (không xếp cả S01 và S03); gộp dòng lặp A10 ở "ưu tiên chưa giữ"; giải thích khi không xếp được bữa trưa | Phiếu chấm thử CP2: B01/B08/B12 xếp cả 2 suất Nàng tiên cá, B08 in lý do A10 hai lần, 7 giờ không có bữa trưa mà không nói lý do |
+| 28/11 00:05 | Tâm mở rộng B13–B24 thành 24 câu, gồm 5 thường, 15 khó, 4 từ chối, 10 câu có nguồn review thật. Ghi độ phủ vào `eval/README.md` | Bổ sung mưa/giông, biên chiều cao và cân nặng, người cao tuổi/buggy, bảo trì, dữ liệu thiếu, ngân sách và prompt injection theo phân công CP3 |
+| 28/11 00:14 | Chạy Lượt 1 đủ 24 câu bằng `google/gemini-3.5-flash` qua OpenRouter, ghi run ID `run-1@20261128-001447`, chấm 21/24 | Token từ API, 0 lỗi kỹ thuật. B16/B21/B22 phát hiện đọc trùng người khi mô tả cân nặng. Thêm bộ kiểm độc lập `eval/check_schedules.py` và phiếu chấm chéo cho Thành |
 | 27/11 22:00 | Trước khi gọi AI, Python bỏ điểm vượt ngân sách nếu chơi riêng; danh sách cho AI kèm tổng phút, giờ bắt đầu muộn nhất, phí cả đoàn; lượt sửa nhận cách sửa cụ thể (trễ bao nhiêu phút, điểm nào phải dời ra sau show, thiếu bao nhiêu tiền). AI bỏ sót show ưu tiên → tính là vi phạm | `eval --try` lần đầu với model thật: 0/3 hợp lệ (model cố xếp ăn trưa 480.000đ khi còn 190.000đ, trễ S01). Luồng §4 giữ nguyên: AI chọn mã + thứ tự, Python tính và kiểm, tối đa 1 lượt sửa |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
