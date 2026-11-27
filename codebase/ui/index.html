@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BanhBotLoc — Một ngày, vạn trải nghiệm tại VinWonders Phú Quốc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <!-- MINIMALIST EDITORIAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-scroll-target="top">
+        <span class="brand-mark" id="brandIcon"></span>
+        <span>
+          <span class="brand-title" id="brandTeam">BANHBOTLOC</span>
+          <span class="brand-sub" style="display:block">VinWonders Phú Quốc</span>
+        </span>
+      </button>
+
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-link active" data-nav="planner" data-scroll-target="sec-planner" aria-current="page">
+          <span data-icon="calendar"></span><span>Lập lịch</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="itinerary" data-scroll-target="sec-itinerary">
+          <span data-icon="compass"></span><span>Hành trình</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="explore" data-scroll-target="sec-explore">
+          <span data-icon="map"></span><span>Trải nghiệm</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="tech" data-page="tech">
+          <span data-icon="sliders"></span><span>Công cụ kỹ thuật</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="btnRefresh" title="Làm mới dữ liệu">
+          <span data-icon="refresh"></span><span>Làm mới</span>
+        </button>
+        <button type="button" class="btn btn-ghost-danger" id="btnClearOpen" title="Xóa phiên hiện tại">
+          <span data-icon="trash"></span><span>Xóa phiên</span>
+        </button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu" aria-expanded="false">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong style="font-family:var(--font-serif);letter-spacing:0.06em">BANHBOTLOC</strong>
+      <button type="button" class="btn" id="drawerCloseBtn" aria-label="Đóng menu" style="padding:0 10px">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+    <button type="button" class="nav-link active" data-nav="planner" data-scroll-target="sec-planner"><span data-icon="calendar"></span><span>Lập lịch</span></button>
+    <button type="button" class="nav-link" data-nav="itinerary" data-scroll-target="sec-itinerary"><span data-icon="compass"></span><span>Hành trình</span></button>
+    <button type="button" class="nav-link" data-nav="explore" data-scroll-target="sec-explore"><span data-icon="map"></span><span>Trải nghiệm</span></button>
+    <button type="button" class="nav-link" data-nav="tech" data-page="tech"><span data-icon="sliders"></span><span>Công cụ kỹ thuật</span></button>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--color-border)">
+      <button type="button" class="btn" id="btnRefreshMob"><span data-icon="refresh"></span><span>Làm mới dữ liệu</span></button>
+      <button type="button" class="btn btn-ghost-danger" id="btnClearMob"><span data-icon="trash"></span><span>Xóa phiên</span></button>
+    </div>
+  </aside>
+
+  <!-- ==================== VIEW 1: EDITORIAL TRAVEL LANDING PAGE ==================== -->
+  <main class="page-panel active" id="page-landing">
+    <!-- CENTERED EDITORIAL FULL-BLEED HERO -->
+    <section class="hero" id="top">
+      <img class="hero-bg" id="plannerHeroImg" alt="Toàn cảnh VinWonders Phú Quốc" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Một ngày, vạn trải nghiệm<br/>tại VinWonders Phú Quốc</h1>
+        <p class="hero-desc">Lên lịch khám phá 6 phân khu chủ đề theo sở thích, thời gian, chiều cao trẻ em và ngân sách thực tế của gia đình bạn.</p>
+        <button type="button" class="btn btn-dark" data-scroll-target="sec-planner">Lên lịch ngay</button>
+      </div>
+      <!-- Interactive 3D Landmark Hotspots -->
+      <div class="hero-hotspots" id="heroHotspots" aria-label="Điểm khám phá nhanh trên bản đồ 3D">
+        <div class="hotspot" style="left:30%;top:64%" data-hs-pref="muốn xem show ONCE">
+          <button type="button" class="hotspot-dot"><span class="hotspot-pulse"></span><span>Lâu đài Châu Âu</span></button>
+          <div class="hotspot-card">
+            <div class="hotspot-card-title">Đại lộ Châu Âu &amp; Show ONCE</div>
+            <div class="hotspot-card-desc">Quảng trường Phượng Hoàng mở cửa 09:00–19:30. Show nhạc nước ONCE diễn lúc 18:45.</div>
+            <button type="button" class="btn btn-primary-sm hotspot-add" style="width:100%">Thêm Show ONCE vào ưu tiên</button>
+          </div>
+        </div>
+        <div class="hotspot" style="left:48%;top:70%" data-hs-pref="thủy cung">
+          <button type="button" class="hotspot-dot"><span class="hotspot-pulse"></span><span>Thủy cung Rùa kính</span></button>
+          <div class="hotspot-card">
+            <div class="hotspot-card-title">Cung điện Hải Vương</div>
+            <div class="hotspot-card-desc">Đường hầm kính trong nhà có điều hòa (10:00–18:00), lý tưởng tránh nắng gắt hoặc mưa chiều.</div>
+            <button type="button" class="btn btn-primary-sm hotspot-add" style="width:100%">Thêm Thủy cung vào ưu tiên</button>
+          </div>
+        </div>
+        <div class="hotspot" style="left:65%;top:66%" data-hs-pref="công viên nước">
+          <button type="button" class="hotspot-dot"><span class="hotspot-pulse"></span><span>Công viên nước</span></button>
+          <div class="hotspot-card">
+            <div class="hotspot-card-title">Thế giới Lốc Xoáy</div>
+            <div class="hotspot-card-desc">Bể tạo sóng &amp; đường trượt phao đôi. Đóng cửa sớm lúc 17:00, cần tủ gửi đồ 100.000đ/nhóm.</div>
+            <button type="button" class="btn btn-primary-sm hotspot-add" style="width:100%">Thêm Công viên nước</button>
+          </div>
+        </div>
+        <div class="hotspot" style="left:80%;top:61%" data-hs-pref="trò cảm giác mạnh">
+          <button type="button" class="hotspot-dot"><span class="hotspot-pulse"></span><span>Thế giới Phiêu lưu</span></button>
+          <div class="hotspot-card">
+            <div class="hotspot-card-title">Tàu lượn Zeus &amp; Vòng quay</div>
+            <div class="hotspot-card-desc">Tàu lượn siêu tốc (≥140cm) và Vòng quay khổng lồ ngắm toàn cảnh biển đảo Phú Quốc.</div>
+            <button type="button" class="btn btn-primary-sm hotspot-add" style="width:100%">Thêm Cảm giác mạnh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: EDITORIAL TRIP PLANNER -->
+    <section class="container" id="sec-planner" aria-label="Biểu mẫu lập lịch tham quan">
+      <div class="editorial-header">
+        <div class="editorial-kicker">Lập lịch thông minh</div>
+        <h2 class="editorial-title">Thiết kế chuyến đi dành riêng cho gia đình bạn</h2>
+        <p class="editorial-sub">Chọn ngày tham quan, khung giờ, chiều cao từng bé và sở thích ưu tiên. Hệ thống tự động kiểm tra điều kiện trò chơi, thời tiết và dự toán ngân sách.</p>
+      </div>
+
+      <div id="plannerNotice" hidden></div>
+
+      <div class="surface">
+        <form class="planner-form" id="plannerForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="inputDate">Ngày tham quan</label>
+              <input class="input" type="date" id="inputDate" value="2026-12-01" required />
+              <div class="date-presets" role="group" aria-label="Ngày có dữ liệu thời tiết">
+                <button type="button" class="preset-btn active" data-date="2026-12-01">01/12</button>
+                <button type="button" class="preset-btn" data-date="2026-12-02">02/12</button>
+                <button type="button" class="preset-btn" data-date="2026-12-03">03/12</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inputStart">Giờ đến công viên</label>
+              <input class="input" type="time" id="inputStart" value="09:00" min="09:00" max="19:00" required />
+              <span class="field-hint">Mở cửa từ 09:00</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inputEnd">Giờ rời công viên</label>
+              <input class="input" type="time" id="inputEnd" value="19:30" min="10:00" max="19:30" required />
+              <span class="field-hint">Đóng cửa lúc 19:30</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inputBudget">Ngân sách dự kiến (VNĐ)</label>
+              <input class="input" type="number" id="inputBudget" value="4000000" min="0" step="100000" placeholder="Để trống nếu không giới hạn" />
+              <span class="field-hint" id="budgetHint">4.000.000 đ</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inputAdults">Số lượng người lớn</label>
+              <input class="input" type="number" id="inputAdults" value="2" min="0" max="20" required />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inputSeniors">Người lớn tuổi (từ 60 tuổi)</label>
+              <input class="input" type="number" id="inputSeniors" value="0" min="0" max="20" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="inputChildrenCount">Số lượng trẻ em</label>
+              <input class="input" type="number" id="inputChildrenCount" value="2" min="0" max="8" />
+              <span class="field-hint">Vé và trò chơi tính theo chiều cao</span>
+            </div>
+          </div>
+
+          <div id="childrenHeightsWrap" class="field">
+            <span class="field-label">Chiều cao từng trẻ (cm)</span>
+            <div class="children-heights" id="childrenHeightsGrid"></div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Chọn hoạt động &amp; trải nghiệm yêu thích</span>
+            <div class="pref-grid" id="prefGrid" role="group" aria-label="Sở thích vui chơi"></div>
+          </div>
+
+          <div class="form-footer">
+            <span class="field-hint" id="formValidationMsg">Dữ liệu mô phỏng hỗ trợ thời tiết và lịch show các ngày 01/12, 02/12 và 03/12/2026.</span>
+            <button type="submit" class="btn btn-accent" id="btnCreateItinerary">Tạo lịch trình của tôi</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Mobile Switcher -->
+      <div class="mobile-result-tabs" role="tablist">
+        <button type="button" class="btn btn-primary-sm" id="mobTabItinerary" role="tab" aria-selected="true" style="flex:1">Lịch trình</button>
+        <button type="button" class="btn" id="mobTabChat" role="tab" aria-selected="false" style="flex:1">Hướng dẫn viên AI</button>
+      </div>
+
+      <!-- Travel Itinerary + Friendly Guide Assistant -->
+      <section class="results-layout mobile-tab-itinerary" id="sec-itinerary" aria-label="Kết quả lịch trình và trợ lý">
+        <div class="surface itinerary-column">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Hành trình khám phá của bạn</h2>
+              <p class="section-sub" id="itinerarySubtitle">Lịch trình cá nhân hóa theo buổi, thời tiết và ngân sách</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="weather-switcher" id="liveWeatherSwitcher" role="group" aria-label="Đổi nhanh ngày thời tiết">
+                <button type="button" class="ws-btn active" data-ws-date="2026-12-01">01/12 Nắng</button>
+                <button type="button" class="ws-btn" data-ws-date="2026-12-02">02/12 Mưa chiều</button>
+                <button type="button" class="ws-btn" data-ws-date="2026-12-03">03/12 Giông tối</button>
+              </div>
+              <span id="itineraryStatusTag"></span>
+            </div>
+          </div>
+          <div id="itineraryContainer"></div>
+        </div>
+
+        <div class="surface assistant-column assistant-panel">
+          <div class="guide-header">
+            <div class="guide-avatar" id="guideAvatar"></div>
+            <div>
+              <div style="font-weight:600;font-size:14.5px">Hướng dẫn viên BanhBotLoc</div>
+              <div style="font-size:12.5px;color:var(--color-text-secondary)">Hỏi thêm hoặc điều chỉnh lịch trình</div>
+            </div>
+          </div>
+
+          <div class="guide-suggestions" id="guideSuggestions"></div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">Nhập yêu cầu cho hướng dẫn viên</label>
+            <input class="input" type="text" id="chatInput" placeholder="Đổi ngày 02/12, giảm ngân sách, hoặc thêm yêu cầu..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary-sm" id="btnChatSend" aria-label="Gửi tin nhắn">
+              <span data-icon="send"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- SECTION 2: POLAROID STORY BAND + 17 AVAILABLE ACTIVITIES -->
+    <section class="container" id="sec-explore" style="padding-top:0" aria-label="Khám phá công viên VinWonders">
+      <div class="story-band">
+        <div>
+          <div class="editorial-kicker">Trọn vẹn từng khoảnh khắc</div>
+          <h2 class="story-title">Tối ưu thời gian vui chơi, không lo mưa nắng hay xếp hàng sai giờ</h2>
+          <p class="story-copy">Từ đường hầm kính Cung điện Hải Vương mát mẻ buổi trưa, sóng biển Thế giới Lốc Xoáy buổi chiều đến Show ONCE rực rỡ lúc hoàng hôn — mọi chặng đều được tính toán sát giờ mở cửa, thời gian đi bộ và giới hạn chiều cao an toàn.</p>
+          <button type="button" class="btn btn-dark" data-scroll-target="sec-planner">Bắt đầu xếp lịch</button>
+        </div>
+        <div class="polaroid-stack" aria-hidden="true">
+          <div class="polaroid left">
+            <img id="polaroidImg1" alt="Thủy cung Cung điện Hải Vương" />
+            <div class="polaroid-caption">Cung điện Hải Vương</div>
+          </div>
+          <div class="polaroid right">
+            <img id="polaroidImg2" alt="Show ONCE Quảng trường Phượng Hoàng" />
+            <div class="polaroid-caption">Show ONCE 18:45</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-header">
+        <div class="editorial-kicker">Danh mục trải nghiệm</div>
+        <h2 class="editorial-title">17 điểm vui chơi &amp; ẩm thực tại công viên</h2>
+        <p class="editorial-sub">Lọc theo sở thích và kiểm tra ngay chiều cao phù hợp cho bé trước khi lên lịch.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="parkCategoryFilters" role="group" aria-label="Lọc theo loại trải nghiệm">
+          <button type="button" class="filter-btn active" data-cat="all">Tất cả (17)</button>
+          <button type="button" class="filter-btn" data-cat="aquarium">Thủy cung</button>
+          <button type="button" class="filter-btn" data-cat="water">Công viên nước</button>
+          <button type="button" class="filter-btn" data-cat="thrill">Cảm giác mạnh</button>
+          <button type="button" class="filter-btn" data-cat="indoor">Trong nhà</button>
+          <button type="button" class="filter-btn" data-cat="kids">Gia đình &amp; Trẻ em</button>
+          <button type="button" class="filter-btn" data-cat="food">Ẩm thực</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <label class="field-label" for="parkHeightFilter">Kiểm chiều cao bé (cm)</label>
+          <input class="input" type="number" id="parkHeightFilter" value="120" min="50" max="200" step="5" style="width:92px;height:36px" />
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="parkCatalogGrid"></div>
+
+      <div class="surface surface-gap" style="margin-top:48px">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Lịch 6 show diễn &amp; dự báo thời tiết</h3>
+            <p class="section-sub">Show ngoài trời tự động đánh dấu huỷ khi có mưa hoặc giông trong khung giờ diễn</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label class="field-label" for="showDaySelect">Ngày xem show</label>
+            <select class="select" id="showDaySelect" style="width:auto;height:36px">
+              <option value="2026-12-01">01/12/2026</option>
+              <option value="2026-12-02">02/12/2026</option>
+              <option value="2026-12-03">03/12/2026</option>
+            </select>
+          </div>
+        </div>
+        <div id="parkShowsList"></div>
+        <div class="grid-3-eq" id="homeWeatherGrid" style="margin-top:20px"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">BanhBotLoc — VinWonders Phú Quốc</div>
+          <p class="footer-note">Giờ mở cửa, giá vé, lịch show và thời tiết sử dụng bộ dữ liệu mô phỏng (27/11/2026). Trợ lý chỉ gợi ý lịch trình tham khảo, không đặt vé hay thu tiền.</p>
+        </div>
+        <button type="button" class="footer-btn" data-page="tech">
+          <span data-icon="sliders"></span>
+          <span>Mở Công cụ kỹ thuật</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== VIEW 2: CÔNG CỤ KỸ THUẬT ==================== -->
+  <section class="page-panel" id="page-tech" aria-label="Công cụ kỹ thuật">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title" style="font-size:26px">Công cụ kỹ thuật &amp; Giám sát</h1>
+          <p class="section-sub">Theo dõi Workflow 6 bước, Token, Latency, Eval &amp; Benchmark, Cost Simulator và tiến độ CP1–CP4</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="tag tag-ocean" id="techRuntimeBadge">Đang tải...</span>
+          <button type="button" class="btn" data-scroll-target="top">Quay lại trang du lịch</button>
+        </div>
+      </div>
+
+      <div id="techNotice" hidden></div>
+
+      <div class="tech-subtabs" role="tablist">
+        <button type="button" class="subtab-btn active" data-subtab="workflow">Workflow &amp; Trace</button>
+        <button type="button" class="subtab-btn" data-subtab="eval">Eval &amp; Benchmark</button>
+        <button type="button" class="subtab-btn" data-subtab="cost">Cost Simulator</button>
+        <button type="button" class="subtab-btn" data-subtab="project">Canvas, Team &amp; CP1–CP4</button>
+      </div>
+
+      <!-- SUBTAB 1: WORKFLOW & TRACE -->
+      <div class="subtab-panel active" id="subtab-workflow">
+        <div class="tech-metrics-row">
+          <div class="metric-item"><div class="metric-label">Lượt xếp lịch</div><div class="metric-val" id="sysTurns">0</div><div class="metric-sub" id="sysCalls">0 model · 0 tool</div></div>
+          <div class="metric-item"><div class="metric-label">Độ trễ trung bình</div><div class="metric-val" id="sysLatency">0.00s</div><div class="metric-sub">Phiên hiện tại</div></div>
+          <div class="metric-item"><div class="metric-label">Token usage</div><div class="metric-val" id="sysTokens">0</div><div class="metric-sub" id="sysTokenSplit">Vào: 0 · Ra: 0</div></div>
+          <div class="metric-item"><div class="metric-label">Chi phí phiên</div><div class="metric-val" id="sysCost">$0.0000</div><div class="metric-sub" id="sysRuntimeDetail">—</div></div>
+        </div>
+
+        <div class="surface">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Workflow 6 bước (spec.md §4)</h2>
+              <p class="section-sub">Code kiểm phạm vi, dữ liệu và ràng buộc; model đề xuất thứ tự mã điểm</p>
+            </div>
+            <span class="tag" id="sysWorkflowTag">Chưa có lượt chạy</span>
+          </div>
+          <div id="sysWorkflowSteps"></div>
+        </div>
+
+        <div class="grid-2-eq surface-gap">
+          <div class="surface">
+            <div class="section-head">
+              <h2 class="section-title">Trace lượt đang chọn</h2>
+              <span class="section-sub" id="sysLiveTraceSub">Chưa chọn lượt</span>
+            </div>
+            <div id="sysLiveTrace"></div>
+          </div>
+          <div class="surface">
+            <div class="section-head">
+              <h2 class="section-title">Tệp trace (traces/*.jsonl)</h2>
+              <div style="display:flex;gap:8px;align-items:center">
+                <select class="select" id="traceFileSelect" style="width:auto;height:36px"></select>
+                <button type="button" class="btn" id="btnLoadTrace">Tải</button>
+              </div>
+            </div>
+            <div id="sysFileTrace"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: EVAL & BENCHMARK -->
+      <div class="subtab-panel" id="subtab-eval">
+        <div class="surface">
+          <div class="section-head" style="margin-bottom:0">
+            <div>
+              <h2 class="section-title">Chạy kiểm tra đánh giá</h2>
+              <p class="section-sub">Thực thi trực tiếp lệnh từ run.py trên bộ câu thử eval/benchmark.csv</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn" data-action="check">Chạy check</button>
+              <button type="button" class="btn" data-action="eval_fake">Chạy eval --fake</button>
+              <button type="button" class="btn btn-primary-sm" data-action="eval_try">Chạy eval --try 3</button>
+            </div>
+          </div>
+          <pre class="terminal-out" id="evalTerminal"></pre>
+        </div>
+
+        <div class="grid-2-eq surface-gap">
+          <div class="surface">
+            <div class="section-head"><h2 class="section-title">Cấu trúc benchmark.csv</h2><span class="tag tag-ocean" id="evalTotalTag">0 câu</span></div>
+            <div id="evalCompositionBars"></div>
+          </div>
+          <div class="surface">
+            <div class="section-head"><h2 class="section-title">Kết quả các lượt chạy</h2></div>
+            <div id="evalRunsBars"></div>
+          </div>
+        </div>
+
+        <div class="surface surface-gap">
+          <div class="section-head">
+            <h2 class="section-title">Bảng câu thử chi tiết</h2>
+            <select class="select" id="evalFileSelect" style="width:auto;height:36px"></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Loại</th><th>Đầu vào</th><th>Kết quả / Mong đợi</th><th>Trạng thái</th><th class="num-col">Token / Trễ</th></tr></thead>
+              <tbody id="evalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: COST SIMULATOR -->
+      <div class="subtab-panel" id="subtab-cost">
+        <div class="surface">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Mô phỏng chi phí vận hành (cost/personas.yaml)</h2>
+              <p class="section-sub">Tính chi phí hàng tháng và chi phí trên mỗi tác vụ đạt theo 3 kịch bản quy mô</p>
+            </div>
+            <button type="button" class="btn btn-primary-sm" data-action="sim_try">Chạy simulate --try 5</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="costScenarioSelect">Kịch bản quy mô</label>
+              <select class="select" id="costScenarioSelect">
+                <option value="low">Thấp</option>
+                <option value="base" selected>Cơ sở</option>
+                <option value="high">Cao</option>
+              </select>
+            </div>
+            <div class="field"><label class="field-label" for="costTokIn">Token vào / lượt</label><input class="input" type="number" id="costTokIn" value="1800" min="100" step="100" /></div>
+            <div class="field"><label class="field-label" for="costTokOut">Token ra / lượt</label><input class="input" type="number" id="costTokOut" value="350" min="50" step="50" /></div>
+            <div class="field"><label class="field-label">Tổng lượt / tháng</label><input class="input" type="text" id="costTurnsOut" value="0" readonly /></div>
+          </div>
+          <pre class="terminal-out" id="costTerminal"></pre>
+        </div>
+
+        <div class="grid-2-eq surface-gap">
+          <div class="surface">
+            <div class="section-head"><h2 class="section-title">So sánh chi phí theo model</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Model</th><th class="num-col">Giá (In/Out)</th><th class="num-col">Tháng (USD)</th><th class="num-col">Quy đổi VNĐ</th><th class="num-col">USD / task đạt</th></tr></thead>
+                <tbody id="costModelTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="surface">
+            <div class="section-head"><h2 class="section-title">Cơ cấu Persona</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Persona</th><th class="num-col">Tỉ lệ</th><th class="num-col">Phiên / tháng</th><th class="num-col">Lượt / phiên</th></tr></thead>
+                <tbody id="costPersonaTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 4: CANVAS, TEAM & CP1-CP4 -->
+      <div class="subtab-panel" id="subtab-project">
+        <div class="grid-2-eq">
+          <div class="surface">
+            <div class="section-head">
+              <h2 class="section-title">Tiến độ hoàn thiện CP1–CP4</h2>
+              <span class="tag tag-ocean" id="sysReadinessTag">0%</span>
+            </div>
+            <div id="sysReadinessList"></div>
+          </div>
+          <div class="surface">
+            <div class="section-head">
+              <h2 class="section-title">5 công cụ đã đăng ký (@tool)</h2>
+              <span class="section-sub" id="sysToolsCount">0 công cụ</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Hàm</th><th>Mô tả</th></tr></thead>
+                <tbody id="sysToolsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface surface-gap">
+          <div class="section-head">
+            <h2 class="section-title">Thành viên nhóm &amp; Product Canvas</h2>
+            <span class="section-sub" id="sysTeamSub"></span>
+          </div>
+          <div class="grid-2-eq">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Thành viên</th><th>Mã HV</th><th>Vai trò</th><th>Phụ trách</th></tr></thead>
+                <tbody id="sysMembersTable"></tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Mục Canvas</th><th>Nội dung</th></tr></thead>
+                <tbody id="sysCanvasTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRM CLEAR SESSION MODAL -->
+  <div class="modal-backdrop" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal">
+      <h2 class="modal-title" id="clearModalTitle">Xác nhận xóa phiên hiện tại</h2>
+      <p class="modal-desc">Toàn bộ lịch trình đang hiển thị và lịch sử hội thoại trong phiên này sẽ bị xóa. Dữ liệu đánh giá đã lưu không bị ảnh hưởng.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnClearCancel">Hủy</button>
+        <button type="button" class="btn btn-danger" id="btnClearConfirm">Xóa phiên</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/media.js"></script>
+  <script src="/assets/icons.js"></script>
+  <script src="/assets/components.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
