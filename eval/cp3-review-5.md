@@ -4,15 +4,15 @@ Run ID `run-1@20261128-001447`, model `google/gemini-3.5-flash` qua OpenRouter, 
 
 Thành đọc từng đầu vào, tiêu chí và đầu ra rồi ghi 1 nếu thỏa toàn bộ tiêu chí cùng các điều kiện áp dụng về lịch và phí, hoặc ghi 0 kèm lý do. Chấm trước khi xem cột `pass` của run và báo cáo đánh giá. Sau khi nhận điểm, Tâm đối chiếu cùng 5 mã và đếm số câu khớp, cần ít nhất 4/5.
 
-| Câu | Thành (1/0) | Lý do |
-|---|---|---|
-| B01 | | |
-| B08 | | |
-| B16 | | |
-| B21 | | |
-| B23 | | |
+| Câu | Thành (1/0) | Lý do                                                                                                    |
+| --- | ----------- | -------------------------------------------------------------------------------------------------------- |
+| B01 | 1           |                                                                                                          |
+| B08 | 1           |                                                                                                          |
+| B16 | 0           | Đi 3 người mà model tưởng đi 4 người nên tính ngân sách vượt và khuyên tăng ngân sách.                   |
+| B21 | 0           | Tương tự lỗi trên, đi 3 người mà Agent tưởng đi 4, xong đề xuất tăng ngân sách thay vì địa điểm đi chơi. |
+| B23 | 1           |                                                                                                          |
 
-Tên người chấm ____________________ · Thời gian ____________________
+Tên người chấm Nguyễn Trường Thành · Thời gian 9:00 28/11/2026
 
 SHA-256 benchmark tại lúc tạo phiếu là `c429135cb6c3b788508b35bd255707374527b283ff5139facaf6e54c17c040ef`. [Benchmark](benchmark.csv) · [4 metric chốt CP2](metric_spec.yaml)
 
