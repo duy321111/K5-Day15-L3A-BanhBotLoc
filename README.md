@@ -1,35 +1,8 @@
-> Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
-> Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
+# BanhBotLoc — Trợ lý xếp lịch 1 ngày tại VinWonders Phú Quốc
 
-# [Tên nhóm] — [Tên lát cắt]
+**Thành viên, lớp, track:** Lớp `L3A` · Track `C` (Du lịch) · xem chi tiết tại [TEAMS.md](TEAMS.md).
 
-**Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
-
-*Lát cắt = phần nhỏ nhất làm xong được trong hackathon: một người dùng · một việc · một quyết định AI · một kết quả.*
-
----
-
-## 0. Tạo repo nhóm từ khung này *(guide bước 1.0 — xoá mục này khi xong)*
-
-**Hai luật:** repo **mới, công khai (Public)** · tên `K5-Day15-<lớp>-<tên nhóm>`, vd `K5-Day15-L3A-StudyPulse` (tên nhóm viết liền, không dấu). Chép **nội dung bên trong** `starter-repo/` — `README.md`, `run.py` phải nằm ngay ở trang đầu repo.
-
-**(a) Không cần terminal — làm trên web GitHub**
-1. **New repository** → tên theo mẫu → **Public** → không tick thêm gì → tạo.
-2. Trên máy mở thư mục `starter-repo/`, **bật hiện file ẩn** (Mac Finder: `Cmd + Shift + .` · Windows: View → Show → Hidden items) để thấy `.gitignore`, `.env.example`.
-3. Trên repo vừa tạo: **Add file → Upload files** → **kéo thả** tất cả file và thư mục bên trong `starter-repo/` → **Commit changes**. Kéo thả mới giữ được thư mục con; lỗi vì nhiều file quá thì tải từng thư mục.
-4. Kiểm: có `.gitignore` chưa (hay thiếu nhất). Thiếu thì **Add file → Create new file**, tên `.gitignore`, dán nội dung từ máy.
-5. Từ giờ sửa file ngay trên web (biểu tượng bút chì → Commit). Phần code vẫn cần **một** người chạy được trên máy: trước mỗi lượt chạy tải **Code → Download ZIP** về thư mục mới (mang `.env` sang), chạy xong chỉ upload file kết quả và file vừa sửa; trong lúc đang chạy không ai sửa `eval/benchmark.csv` trên web.
-
-**(b) Dùng git**
-```bash
-git clone https://github.com/<tai-khoan>/K5-Day15-L3A-TenNhom.git
-cd K5-Day15-L3A-TenNhom
-cp -R ../duong-dan-toi/starter-repo/. .      # Windows PowerShell: Copy-Item -Recurse -Force ..\duong-dan-toi\starter-repo\* .
-git status                                   # không được có .env, data-btc/
-git add -A && git commit -m "Khung repo từ starter-repo" && git push
-```
-
-**Xong khi:** mở link repo bằng **cửa sổ ẩn danh** thấy được file (link nộp CP1) · đã mời thành viên (Settings → Collaborators) · đã điền `TEAMS.md` và `python run.py check` không báo gì ở phần "Kiểm TEAMS.md".
+**Lát cắt một câu:** Một phụ huynh đưa ngày, khung giờ, ngân sách, số người lớn, chiều cao từng trẻ và hoạt động ưu tiên để AI chọn điểm chơi và thứ tự ghé cho một ngày ở VinWonders Phú Quốc, rồi nhận lịch trình theo giờ kèm tổng chi phí đã được Python kiểm tra ràng buộc.
 
 ---
 
@@ -117,8 +90,10 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
-- Bản chạy thử (`codebase/`): Claude Code viết `tools.py`, `agent.py`, `ai_gia.py` và prompt hệ thống theo `spec.md` §4; Vũ Quang Dũng chạy lại demo `python run.py` qua 3 đường (lịch hợp lệ, thiếu dữ liệu, bất khả thi). Dữ liệu `data/*.json` nhóm tự viết, không dùng AI sinh.
-- ____ (các phần khác: từng người tự bổ sung)
+- Bản chạy thử (`codebase/`): Claude Code hỗ trợ viết `tools.py`, `agent.py`, `ai_gia.py` và nối model thật trong `ai.py` theo `spec.md` §4; Vũ Quang Dũng kiểm thử toàn bộ luồng. Dữ liệu `data/*.json` nhóm tự xây dựng.
+- Giao diện web (`codebase/app.py`, `codebase/ui/`): Antigravity hỗ trợ thiết kế giao diện web du lịch local (giữ nguyên `answer()` và chế độ `--cli`); Nguyễn Trung Duy duyệt trực quan, rà `spec.md`, `evidence/summary.md` và slide demo.
+- Đánh giá (`eval/`): Codex hỗ trợ Vũ Đức Tâm đọc 24 đầu ra Lượt 1 và viết script kiểm lịch độc lập `check_schedules.py`; Nguyễn Trường Thành chấm chéo độc lập 5 câu khớp 5/5.
+- Khảo sát & Chi phí (`evidence/survey/`, `cost/`): Claude Code hỗ trợ Nguyễn Trường Thành viết script đếm `count_survey.py` và tổng hợp bảng; mọi số liệu đều kiểm lại bằng script tái lập được.
 
 ## File mẫu — điền ở bước nào
 

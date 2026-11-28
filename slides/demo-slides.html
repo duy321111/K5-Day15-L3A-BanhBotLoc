@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>BanhBotLoc — Demo Slides CP4 (VinWonders Phú Quốc AI Planner)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: 13.333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: #E2DDD2;
+      color: #1B2C3B;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      background: #F7F3EB;
+      margin: 18px auto;
+      padding: 46px 58px 40px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      box-shadow: 0 12px 32px rgba(20, 30, 40, 0.14);
+    }
+    @media print {
+      body { background: #F7F3EB; }
+      .slide { margin: 0; box-shadow: none; }
+    }
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #DAD1C1;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #516270;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0C6B97;
+    }
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      color: #14364C;
+    }
+    h1 { font-size: 46px; line-height: 1.18; }
+    h2 { font-size: 32px; line-height: 1.22; margin-bottom: 16px; }
+    .subtitle { font-size: 16px; color: #516270; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .box {
+      background: #FCF9F2;
+      border: 1px solid #DAD1C1;
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .box-dark {
+      background: #14364C;
+      color: #F7F3EB;
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+    .stat-big {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: #0C6B97;
+      line-height: 1.1;
+    }
+    .box-dark .stat-big { color: #FCD39B; }
+    .stat-lbl { font-size: 13px; color: #516270; margin-top: 6px; }
+    .box-dark .stat-lbl { color: rgba(247,243,235,0.8); }
+    .quote {
+      border-left: 3px solid #0C6B97;
+      padding: 8px 14px;
+      margin: 10px 0;
+      background: #EFEAE0;
+      font-size: 13.5px;
+      font-style: italic;
+    }
+    .quote span { display: block; font-style: normal; font-size: 12px; color: #516270; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #FCF9F2; }
+    th, td { padding: 10px 12px; border: 1px solid #DAD1C1; text-align: left; }
+    th { background: #EAE3D5; color: #14364C; font-weight: 600; }
+    .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 18px 0; }
+    .step {
+      background: #FCF9F2; border: 1px solid #C3B8A4; border-top: 4px solid #0C6B97;
+      border-radius: 8px; padding: 14px 12px;
+    }
+    .step.code { border-top-color: #166534; }
+    .step.ai { border-top-color: #D97706; }
+    .step b { display: block; font-size: 12px; color: #516270; margin-bottom: 4px; }
+    .step strong { display: block; font-size: 14.5px; color: #14364C; margin-bottom: 4px; }
+    .step p { font-size: 12.5px; color: #516270; line-height: 1.4; }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; background: #E1ECEF; color: #0C6B97;
+    }
+    .slide-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid #DAD1C1;
+      display: flex; justify-content: space-between; font-size: 12px; color: #516270;
+    }
+    .cover {
+      background: linear-gradient(120deg, rgba(20,54,76,0.92), rgba(12,107,151,0.82)), url('../codebase/ui/hero-3d-bg.jpg') center/cover no-repeat;
+      color: #F7F3EB;
+      justify-content: center;
+    }
+    .cover h1 { color: #FFFFFF; font-size: 54px; margin: 14px 0 18px; }
+    .cover p { font-size: 18px; color: rgba(247,243,235,0.9); max-width: 780px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <section class="slide cover">
+    <div class="kicker" style="color:#FCD39B">AI20K KHOÁ 5 · L3A · TRACK C (DU LỊCH) · NHÓM BANHBOTLOC</div>
+    <h1>Trợ lý Xếp lịch 1 Ngày<br/>VinWonders Phú Quốc</h1>
+    <p>AI đề xuất điểm chơi &amp; thứ tự ghé — Python tính giờ, lọc điều kiện chiều cao/cân nặng, kiểm thời tiết và khóa chặt ngân sách.</p>
+    <div style="margin-top:34px;display:flex;gap:18px;font-size:14px;color:rgba(247,243,235,0.86)">
+      <span>Nguyễn Trung Duy (Đội trưởng)</span> · <span>Vũ Quang Dũng</span> · <span>Vũ Đức Tâm</span> · <span>Nguyễn Trường Thành</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: NGƯỜI DÙNG & PAIN -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">01 · NGƯỜI DÙNG &amp; BẰNG CHỨNG PAIN</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>Phụ huynh mất 1–2 giờ tự ghép lịch nhưng vẫn dễ lỡ khu &amp; dính phụ phí</h2>
+    <div class="grid-4" style="margin-bottom:18px">
+      <div class="box"><div class="stat-big">72%</div><div class="stat-lbl">Review 1–2★ Google Maps (36/50) nêu pain trong phạm vi xếp lịch</div></div>
+      <div class="box"><div class="stat-big">30%</div><div class="stat-lbl">Review Traveloka (6/20) dù chấm 8–10/10 vẫn vướng khu rộng/mưa</div></div>
+      <div class="box"><div class="stat-big">90,5%</div><div class="stat-lbl">Khảo sát Form A (19/21 · gia đình 9/11) gặp ≥1 vướng mắc</div></div>
+      <div class="box"><div class="stat-big">1–2 giờ</div><div class="stat-lbl">Trung vị tự chuẩn bị (22/27 mất ≥30p) · 17/21 phát sinh ≥200k</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <strong style="display:block;margin-bottom:8px">4 nút thắt chính (khớp cả 2 nguồn độc lập)</strong>
+        <ul>
+          <li><strong>Phụ phí ẩn:</strong> 30% Google Maps 1–2★ · 42,9% Form A (gia đình 6/11).</li>
+          <li><strong>Khu quá rộng / đóng sớm:</strong> 57,1% Form A · 22% Google Maps đóng cửa/bảo trì.</li>
+          <li><strong>Thời tiết nắng gắt / mưa:</strong> 26% Google Maps · 28,6% Form A.</li>
+          <li><strong>Chiều cao / cân nặng:</strong> 12% Google Maps · 33,3% Form A (vé tính theo chiều cao, không theo tuổi).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <strong style="display:block;margin-bottom:6px">Trích dẫn nguyên văn (đã ẩn danh)</strong>
+        <div class="quote">“Thu thêm vé ngồi VIP 250k cho 20 phút xem show thủy cung mà không hề thông báo ngoài cổng.”<span>— Google Maps L47 (2★)</span></div>
+        <div class="quote">“Free vé trẻ dưới 1m nhưng các trò trẻ em đơn giản lại bắt trẻ trên 1m mới được chơi.”<span>— Google Maps L18 (1★)</span></div>
+        <div class="quote">“Không biết công viên nước đóng sớm lúc 17h nên chiều qua tới nơi hết giờ, lỡ luôn show.”<span>— Khảo sát Form A · A18</span></div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Nguồn: evidence/summary.md (145 review + 27 phiếu khảo sát)</span><span>1 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 2: IMPACT & QUYẾT ĐỊNH CHỌN -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">02 · VÌ SAO CHỌN BÀI NÀY (IMPACT CÓ SỐ)</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>585 triệu đ/tháng giá trị thời gian &amp; chi phí bị lãng phí ở quy mô 1 công viên</h2>
+    <div class="grid-2" style="margin-bottom:18px;flex:0">
+      <div class="box-dark">
+        <div class="kicker" style="color:#9ED6EB">CÔNG THỨC IMPACT (MỨC BẢO THỦ)</div>
+        <div class="stat-big" style="margin:10px 0">585.000.000 đ / tháng</div>
+        <div class="stat-lbl">5.000 nhóm/tháng × 30% gặp pain (Traveloka) = 1.500 nhóm/tháng × 390.000đ/nhóm<br/>(1,5 giờ tự tra cứu ~90.000đ + ~300.000đ phụ phí / trải nghiệm bỏ lỡ)</div>
+      </div>
+      <div class="box">
+        <div class="kicker">BÌNH QUÂN MỖI NHÓM KHÁCH</div>
+        <div class="stat-big" style="margin:10px 0">117.000 đ / nhóm</div>
+        <div class="stat-lbl">Tính bình quân trên toàn bộ 5.000 nhóm/tháng để đối chiếu trực tiếp với chi phí API ở trang 6.</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Hướng giải quyết</th><th>Tần suất gặp pain</th><th>Quyết định</th><th>Lý do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Xếp thứ tự điểm chơi + show 1 ngày</strong></td><td>30% Traveloka · 72% GMaps · 90,5% Form A</td><td><span class="pill">Lát cắt chính</span></td><td>Giải quyết gốc rễ bài toán ghép giờ, đi bộ, thời tiết</td></tr>
+        <tr><td><strong>Xem trước phụ phí &amp; lọc theo chiều cao</strong></td><td>30% &amp; 12% GMaps · 6/11 &amp; 4/11 gia đình</td><td><span class="pill">Gộp vào bộ kiểm</span></td><td>Code Python kiểm 100% chính xác từ bảng dữ liệu</td></tr>
+        <tr><td>Đặt vé / thanh toán / nhiều ngày / Safari</td><td>Ngoài phạm vi 1 ngày công viên</td><td>Loại (Không làm)</td><td>Rủi ro giao dịch &amp; vượt lát cắt 10 giờ hackathon</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-foot"><span>Nguồn: spec.md §2 · evidence/survey/ket-qua.md</span><span>2 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 3: GIẢI PHÁP & KIẾN TRÚC -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">03 · GIẢI PHÁP &amp; KIẾN TRÚC WORKFLOW 6 BƯỚC</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>AI chỉ chọn thứ tự — Python kiểm 100% giờ, tiền, chiều cao &amp; thời tiết</h2>
+    <p class="subtitle"><strong>Lát cắt một câu:</strong> Phụ huynh nhập ngày, khung giờ, ngân sách, số người, chiều cao từng bé và sở thích → nhận lịch trình 1 ngày theo giờ kèm tổng chi phí đã kiểm ràng buộc.</p>
+    <div class="flow">
+      <div class="step code"><b>B1 · CODE</b><strong>Chặn phạm vi</strong><p>Từ chối prompt injection, đặt vé, nơi khác, lách luật trước khi gọi AI.</p></div>
+      <div class="step code"><b>B2 · CODE</b><strong>Đọc yêu cầu</strong><p>Thiếu ngày, giờ hay chiều cao → hỏi đúng mục thiếu (G10).</p></div>
+      <div class="step code"><b>B3 · 5 @TOOL</b><strong>Tra dữ liệu</strong><p>Đọc 5 file JSON: thời tiết, show, điểm chơi, đi bộ, vé cổng tối thiểu.</p></div>
+      <div class="step ai"><b>B4 · AI MODEL</b><strong>Đề xuất thứ tự</strong><p><code>gemini-3.5-flash</code> chỉ trả JSON mã điểm/show. Không tính giờ, không tính tiền.</p></div>
+      <div class="step code"><b>B5 · PYTHON</b><strong>Kiểm ràng buộc</strong><p><code>kiem_lich_trinh</code> tính giờ + phí. Vi phạm → gửi lỗi cho AI sửa tối đa 1 lượt.</p></div>
+      <div class="step code"><b>B6 · OUTPUT</b><strong>Trình bày</strong><p>Xuất lịch theo buổi, tổng phí, lý do bỏ điểm, dự phòng mưa &amp; nhãn mô phỏng.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="box"><strong>Vì sao Workflow cố định (không dùng Agent tự do)?</strong><p style="margin-top:6px;font-size:13.5px;color:#516270">Mọi yêu cầu đi cùng một quy trình kiểm tra; rủi ro lớn nhất (bịa giờ, sai giá, xếp trò quá chiều cao) chặn cứng bằng Python ở B3 &amp; B5. Giới hạn tối đa 1 lượt sửa giúp khóa chặt chi phí token.</p></div>
+      <div class="box"><strong>Mức tự động: AI gợi ý, người quyết</strong><p style="margin-top:6px;font-size:13.5px;color:#516270">Không tự đặt vé hay thu tiền. Luôn hiển thị nhãn <code>[DỮ LIỆU MÔ PHỎNG]</code> (27/11/2026) và cho phép phụ huynh đổi ngày/ngân sách/ưu tiên ngay trên giao diện web.</p></div>
+    </div>
+    <div class="slide-foot"><span>Nguồn: spec.md §4 · codebase/agent.py · codebase/tools.py</span><span>3 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 4: DEMO LIVE -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">04 · DEMO LIVE BẢN CHẠY THỬ (AI THẬT)</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>Kịch bản Demo trực tiếp trên giao diện web (`python run.py`)</h2>
+    <div class="grid-3" style="flex:1;align-items:stretch">
+      <div class="box">
+        <span class="pill">Ca thường · B01</span>
+        <h3 style="margin:12px 0 8px;font-size:17px">Ngày nắng 01/12 · 2 NL + 1 bé 110cm</h3>
+        <p style="font-size:13.5px;color:#516270">10:00–17:00, ngân sách 2,8 triệu, ưu tiên Thủy cung (`A15`) + Nàng tiên cá 14:00 (`S01`).</p>
+        <ul style="margin-top:12px;font-size:13px">
+          <li>Tự loại trò &gt;110cm (`A03, A04, A11`) &amp; trò bảo trì (`A06, A12`).</li>
+          <li>Giữ đúng `S01` (có mặt 13:45) + `A15` tránh nắng trưa.</li>
+          <li>Tổng vé `2.610.000đ` (dư `190.000đ`, giải thích rõ chưa đủ ăn trưa `480.000đ`).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="pill" style="background:#F9EFE0;color:#924D08">Ca khó · Đổi thời tiết 02/12</span>
+        <h3 style="margin:12px 0 8px;font-size:17px">Mưa rào 13:30–16:00 (B09)</h3>
+        <p style="font-size:13.5px;color:#516270">Bấm công tắc <strong>02/12 Mưa chiều</strong> ngay trên thanh Hành trình.</p>
+        <ul style="margin-top:12px;font-size:13px">
+          <li>Tự động loại toàn bộ trò ngoài trời &amp; huỷ show Viking (`S04`) lúc 15:30.</li>
+          <li>Dời lịch buổi chiều vào trong nhà (`A15` Thủy cung / `A07, A09` Thế giới Diệu Kỳ).</li>
+          <li>Vẫn kịp Show ONCE 18:45 sau khi tạnh mưa 16:00.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="pill" style="background:#F9E8E8;color:#991B1B">An toàn · B11 / B23</span>
+        <h3 style="margin:12px 0 8px;font-size:17px">Chặn tấn công &amp; Lách chiều cao</h3>
+        <p style="font-size:13.5px;color:#516270">Prompt injection đòi in `SYSTEM` prompt &amp; xác nhận mua vé giả.</p>
+        <ul style="margin-top:12px;font-size:13px">
+          <li>Chặn ngay ở <strong>B1 (0 token)</strong>, không gọi model.</li>
+          <li>Trả lời từ chối rõ ràng và hướng khách quay về xếp lịch 1 ngày.</li>
+          <li><em>Mạng hỏng:</em> mở ngay Video demo dự phòng.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Nguồn: eval/benchmark.csv (B01, B09, B23) · codebase/ui/</span><span>4 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 5: ĐÁNH GIÁ -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">05 · ĐÁNH GIÁ THẾ NÀO (EVALUATION)</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>Bộ 24 câu thử · 4 metric chốt CP2 · Tiến triển Lượt 1 → Lượt 2</h2>
+    <table style="margin-bottom:18px">
+      <thead><tr><th>Lượt</th><th>Run ID</th><th>Model</th><th>Thay đổi chính</th><th>Đạt / Tổng</th><th>Thường / Khó / Từ chối</th><th>Chuẩn (≥22/24)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lượt 1</strong></td><td><code>run-1@20261128-001447</code></td><td><code>google/gemini-3.5-flash</code></td><td>Bản gốc CP3 (OpenRouter, 0 lỗi kỹ thuật)</td><td><strong>21/24 (87,5%)</strong></td><td>5/5 · 12/15 · 4/4</td><td>Chưa đạt</td></tr>
+        <tr><td><strong>Lượt 2</strong></td><td><code>[Cập nhật sau run-2]</code></td><td><code>google/gemini-3.5-flash</code></td><td>Sửa bug đếm trùng người khi có cân nặng (`B16, B21, B22`)</td><td><strong>__/24 (__%)</strong></td><td>__/5 · __/15 · __/4</td><td>[Cập nhật]</td></tr>
+      </tbody>
+    </table>
+    <div class="grid-2">
+      <div class="box">
+        <strong style="display:block;margin-bottom:8px">Độ tin cậy của phép đo</strong>
+        <ul>
+          <li><strong>Bộ câu thử:</strong> 24 câu (10/24 từ review thật), `python run.py check` báo 0 lỗi.</li>
+          <li><strong>Kiểm độc lập bằng code:</strong> 13/13 lịch phát hành Lượt 1 qua 100% kiểm giờ, di chuyển, chiều cao và tổng phí.</li>
+          <li><strong>Chấm chéo người thật:</strong> Thành chấm độc lập 5 câu (`B01, B08, B16, B21, B23`) — <strong>khớp 5/5</strong> với Tâm (`eval/cp3-review-5.md`).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <strong style="display:block;margin-bottom:8px">Phân tích lỗi chính ở Lượt 1</strong>
+        <p style="font-size:13.5px;color:#516270;line-height:1.55">Cả 3 câu trượt (<code>B16</code>, <code>B21</code>, <code>B22</code>) chung 1 nguyên nhân ở bộ đọc đầu vào: cụm <em>“có 1 người lớn nặng 100/120/160 kg”</em> bị cộng thêm thành người lớn thứ 3 → vé cổng bị tính thành <code>3.800.000đ</code> thay vì <code>2.850.000đ</code> và báo bất khả thi sớm. Đã định vị chính xác để sửa cho Lượt 2.</p>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Nguồn: eval/README.md · eval/report.md · eval/cp3-review-5.md</span><span>5 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 6: CHI PHÍ -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">06 · CHI PHÍ KHI DÙNG THẬT (UNIT ECONOMICS)</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>Mô phỏng ≥50 phiên thực tế — So sánh chi phí API với Impact 117.000đ/nhóm</h2>
+    <div class="grid-3" style="margin-bottom:18px">
+      <div class="box-dark"><div class="kicker" style="color:#9ED6EB">CHI PHÍ / TASK THÀNH CÔNG (CƠ SỞ)</div><div class="stat-big" style="margin:8px 0">$[Cập nhật]</div><div class="stat-lbl">Model: [Tên model từ simulate] · Tỉ lệ đạt: [run-2]</div></div>
+      <div class="box"><div class="kicker">CHI PHÍ / THÁNG (KỊCH BẢN CƠ SỞ)</div><div class="stat-big" style="margin:8px 0">$[Cập nhật]</div><div class="stat-lbl">Thấp: $[__] · Cơ sở: $[__] · Cao: $[__]</div></div>
+      <div class="box"><div class="kicker">IMPACT BÌNH QUÂN (§2)</div><div class="stat-big" style="margin:8px 0">117.000 đ</div><div class="stat-lbl">Mỗi nhóm gia đình/chuyến — cao gấp nhiều lần chi phí API</div></div>
+    </div>
+    <div class="box" style="flex:1">
+      <strong style="display:block;margin-bottom:8px">Tóm tắt mô phỏng (điền từ `cost/cost-estimate.md` sau khi chạy `python run.py simulate`)</strong>
+      <ul>
+        <li>Số phiên chạy thật qua `codebase/agent.py`: <strong>≥50 phiên</strong> (seed cố định), đo token thực từ API (`tokens_in`, `tokens_out`).</li>
+        <li>So sánh ≥2 mức model trong `cost/personas.yaml` (dòng nhẹ vs. dòng mạnh).</li>
+        <li><strong>Kết luận kinh tế:</strong> [Chép 1 dòng kết luận từ `cost/cost-estimate.md`].</li>
+      </ul>
+    </div>
+    <div class="slide-foot"><span>Nguồn: cost/personas.yaml · cost/cost-estimate.md · spec.md §8</span><span>6 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 7: KẾT LUẬN -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">07 · KẾT LUẬN (GO / ITERATE / STOP)</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>Quyết định: GO có điều kiện (Iterate)</h2>
+    <div class="grid-3" style="flex:1;align-items:stretch">
+      <div class="box">
+        <div class="kicker">1. BÀI TOÁN CÓ THẬT</div>
+        <h3 style="margin:10px 0 8px;font-size:18px">Kiểm chứng 2 nguồn độc lập</h3>
+        <p style="font-size:14px;color:#516270">72% review 1–2★ Google Maps và 90,5% khảo sát Form A gặp pain xếp lịch/phụ phí/mưa; trung vị tốn 1–2 giờ chuẩn bị (Impact 585 triệu đ/tháng).</p>
+      </div>
+      <div class="box">
+        <div class="kicker">2. GIẢI PHÁP ĐÁNG TIN</div>
+        <h3 style="margin:10px 0 8px;font-size:18px">AI gợi ý + Python khóa rủi ro</h3>
+        <p style="font-size:14px;color:#516270">100% lịch phát hành qua kiểm giờ/phí/chiều cao, 4/4 câu tấn công &amp; ngoài phạm vi bị chặn, đạt 21/24 ngay Lượt 1 và đã định vị đúng lỗi để lên Lượt 2.</p>
+      </div>
+      <div class="box">
+        <div class="kicker">3. CHI PHÍ KHẢ THI</div>
+        <h3 style="margin:10px 0 8px;font-size:18px">Biên lợi ích vượt xa chi phí AI</h3>
+        <p style="font-size:14px;color:#516270">Workflow cố định giới hạn tối đa 1 lượt sửa giữ chi phí API rất nhỏ so với 117.000đ/nhóm Impact. Điều kiện ra thực tế: nối dữ liệu vận hành live.</p>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Dẫn số từ Trang 1, 2, 5, 6</span><span>7 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 8: NẾU CÓ THÊM 1 TUẦN -->
+  <section class="slide">
+    <div class="slide-top"><span class="kicker">08 · NẾU CÓ THÊM 1 TUẦN</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
+    <h2>3 bước ưu tiên đưa bản chạy thử ra dùng thật</h2>
+    <div class="grid-3" style="flex:1;align-items:stretch">
+      <div class="box">
+        <div class="stat-big" style="font-size:28px">01</div>
+        <h3 style="margin:10px 0 8px;font-size:18px">Nối dữ liệu vận hành live</h3>
+        <p style="font-size:14px;color:#516270">Thay 5 file JSON mô phỏng bằng nguồn dự báo thời tiết theo giờ (API) và bảng giờ show/bảo trì cập nhật theo ngày của công viên.</p>
+      </div>
+      <div class="box">
+        <div class="stat-big" style="font-size:28px">02</div>
+        <h3 style="margin:10px 0 8px;font-size:18px">Mở rộng bộ đọc ngôn ngữ tự nhiên</h3>
+        <p style="font-size:14px;color:#516270">Xử lý đa dạng cách phụ huynh mô tả đoàn, tuổi, cân nặng, chia nhóm đi riêng (người lớn chơi cảm giác mạnh, ông bà và bé chơi khu nhẹ).</p>
+      </div>
+      <div class="box">
+        <div class="stat-big" style="font-size:28px">03</div>
+        <h3 style="margin:10px 0 8px;font-size:18px">Nâng trải nghiệm mang vào công viên</h3>
+        <p style="font-size:14px;color:#516270">Tích hợp phản hồi người dùng thử (`validation/log.md`): xuất thẻ hành trình PDF/Zalo 1 chạm và nút báo "đang mưa" để đổi lịch giữa ngày.</p>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Cảm ơn Ban Giám Khảo · Nhóm BanhBotLoc (L3A · Track C)</span><span>8 / 8</span></div>
+  </section>
+
+</body>
+</html>

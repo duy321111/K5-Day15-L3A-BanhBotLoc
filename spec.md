@@ -11,28 +11,28 @@
 2. Khách chọn thứ tự đi dựa vào thời gian và điều kiện trong ngày. Review N46 gợi ý ghé khu ngoài trời buổi sáng và vào thủy cung lúc nắng trưa. [Bằng chứng CP1](evidence/data-mining.md)
 3. Khi thời gian hoặc thời tiết thay đổi, khách có thể bỏ bớt điểm. R06 kể phải bỏ một phần công viên khi mưa. R22 kể đã dành cả ngày cho khu trò chơi và bỏ công viên nước. [Review Traveloka](evidence/cp1-vinwonders-phu-quoc.csv)
 
-Nguồn hiện tại ghi nhận việc tra lịch công khai và cách khách tự sắp xếp. Nhóm kiểm thêm qua khảo sát Google Form (≥20 người ngoài nhóm) xem khách dùng thêm kênh nào và khâu nào tốn thời gian nhất.
+Nguồn review ghi nhận việc tra lịch công khai và cách khách tự sắp xếp. Khảo sát Google Form (Form A `n = 21`, Form B `n = 6`, tổng `27` phiếu tại `evidence/survey/ket-qua.md`) cho thấy khách chủ yếu xoay xở bằng: hỏi bạn bè / người thân (`10/21` Form A, `5/6` Form B), web/app công viên (`10/21`), review Google Maps / TikTok / Facebook (`10/21`), tới cổng mới xem bản đồ (`8/21`), và mới chỉ `3/21` dùng ChatGPT/AI.
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
 
 - **Người dùng chính** là phụ huynh (hoặc nhóm bạn) lần đầu tự xếp một ngày tại VinWonders Phú Quốc cùng gia đình/trẻ nhỏ.
 - **Việc cần làm** là chốt thứ tự ghé điểm và suất biểu diễn trong thời gian gia đình có mặt ở công viên.
 - **Pain.** Khi tự xếp một ngày ở VinWonders Phú Quốc, phụ huynh phải đối chiếu giờ show, giờ đóng cửa từng khu, thời gian đi bộ và điều kiện của trẻ, nên dễ phải bỏ điểm ưu tiên hoặc phát sinh chi phí ngoài dự kiến.
-- **Bằng chứng.** Traveloka có 6/20 (30,0%) review mẫu chính nêu pain quá rộng/mưa/đóng trò (4/20 nêu giới hạn một ngày). Google Maps có 7/60 (11,7%) review mới nhất và 36/50 (72,0%) review 1–2 sao nêu ít nhất một vấn đề trong phạm vi xếp lịch (phụ phí ẩn 30%, lịch trình/thời tiết 26%, đóng cửa/bảo trì 22%, giới hạn chiều cao/cân nặng 12%). Tỉ lệ của mỗi mẫu áp dụng cho chính mẫu đó. [Cách đếm và ví dụ](evidence/data-mining.md) · [Tổng hợp bằng chứng](evidence/summary.md)
-- **Nguồn thứ hai kiểm chéo.** Thay vì phỏng vấn 3 phụ huynh như dự kiến lúc CP1, nhóm triển khai **khảo sát Google Form ẩn danh ≥20 người ngoài nhóm** ([link form](https://forms.gle/g7xH5R5a1Ud5HpxR9), lưu CSV tại `evidence/survey/`) để đo thời gian tự lên lịch, tần suất gặp 4 nhóm pain và mức chi phí phát sinh. [Giả thuyết ban đầu](evidence/hypothesis.md)
+- **Bằng chứng Nguồn 1 (Đào data — 145 review từ 2 nền tảng).** Traveloka có `6/20 (30,0%)` review mẫu chính nêu pain quá rộng/mưa/đóng trò (`4/20` nêu giới hạn một ngày). Google Maps có `7/60 (11,7%)` review mới nhất và `36/50 (72,0%)` review 1–2★ nêu ít nhất một vấn đề trong phạm vi xếp lịch (phụ phí ẩn `30%`, lịch trình/thời tiết `26%`, đóng cửa/bảo trì `22%`, giới hạn chiều cao/cân nặng `12%`). [Cách đếm và ví dụ](evidence/data-mining.md) · [Tổng hợp bằng chứng](evidence/summary.md)
+- **Bằng chứng Nguồn 2 (Khảo sát kiểm chéo — `n = 21` Form A + `n = 6` Form B = `27` phiếu).** `19/21 (90,5%)` gặp ít nhất 1 vướng mắc (nhóm gia đình `9/11`): khu quá rộng `12/21 (57,1%)`, phụ phí không biết trước `9/21 (42,9%)` (gia đình `6/11`), lỡ show/đóng sớm `8/21 (38,1%)`, thành viên không chơi được nhiều trò `7/21 (33,3%)` (gia đình `4/11`), thời tiết `6/21 (28,6%)`. Thời gian tự tìm hiểu trung vị **1–2 giờ** (`22/27 = 81,5%` mất ≥30 phút, `16/27 = 59,3%` mất ≥1 giờ); chi phí phát sinh phổ biến `200–500k` (`10/21`) và `>500k` (`7/21`). *(Giới hạn mẫu: Form A thu 21 phiếu trong 26 phút giờ học nên có khả năng trùng học viên; số liệu phụ huynh đọc riêng theo cột Gia đình `x/11`.)* [Kết quả khảo sát](evidence/survey/ket-qua.md)
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-| Xếp thứ tự điểm chơi và show trong một ngày | 6/20 (30%) review Traveloka & 36/50 (72%) review 1–2★ Google Maps | 1 lần / chuyến đi *(tự ước tính)* | ~60 phút tự tra cứu + rủi ro bỏ lỡ 1 phân khu/show (~300.000đ giá trị vé bỏ lỡ, *tự ước tính*) | ~360.000đ / gia đình / chuyến *(chi tiết công thức dưới)* | Có dữ liệu mô phỏng giờ, show và đi bộ | **Lát cắt chính** |
-| Xem trước phụ phí | 15/50 (30%) review Google Maps 1–2 sao nêu phụ phí | 1 lần / chuyến đi *(tự ước tính)* | 100.000–500.000đ phụ phí ngoài dự kiến (tủ 100k, ghế 200k, VIP 250k/người — nguồn review `L10`, `L47`) | Đưa vào công cụ `kiem_lich_trinh` | Có bảng vé và phụ phí mô phỏng | Gộp vào bước kiểm lịch |
-| Lọc trò theo điều kiện của trẻ | 6/50 (12%) review Google Maps 1–2 sao nêu giới hạn tham gia | 1 lần / chuyến đi *(tự ước tính)* | Đi tới điểm rồi phải quay ra (~20–30 phút/lần — nguồn `L18`, `L29`) | Đưa vào công cụ `kiem_lich_trinh` | Điểm chơi có trường chiều cao/cân nặng | Gộp vào bước kiểm lịch |
+| Xếp thứ tự điểm chơi và show trong một ngày | `6/20 (30%)` Traveloka · `36/50 (72%)` Google Maps 1–2★ · `19/21 (90,5%)` Form A (`9/11` gia đình) | 1 lần / chuyến đi *(Form A: 1–2 lần/năm `10/21`, ≥3 lần/năm `11/21`)* | Trung vị **1–2 giờ** tự tra cứu (`evidence/survey/ket-qua.md`, `59,3%` mất ≥1 giờ) + rủi ro bỏ lỡ phân khu/show (~300.000đ giá trị vé bỏ lỡ, *tự ước tính*) | `~390.000đ / nhóm gặp pain` *(chi tiết công thức dưới)* | Có dữ liệu mô phỏng giờ, show và đi bộ | **Lát cắt chính** |
+| Xem trước phụ phí | `15/50 (30%)` Google Maps 1–2★ · `9/21 (42,9%)` Form A (`6/11` gia đình) | 1 lần / chuyến đi | `200.000–500.000đ+` phụ phí ngoài dự kiến (`10/21` tốn 200–500k, `7/21` tốn >500k — tủ 100k, ghế 200k, VIP 250k/người) | Đưa vào công cụ `kiem_lich_trinh` | Có bảng vé và phụ phí mô phỏng | Gộp vào bước kiểm lịch |
+| Lọc trò theo điều kiện của trẻ | `6/50 (12%)` Google Maps 1–2★ · `7/21 (33,3%)` Form A (`4/11` gia đình) | 1 lần / chuyến đi | Đi tới điểm rồi phải quay ra (`~20–30 phút/lần` — nguồn `L18`, `L29`, `A21`) | Đưa vào công cụ `kiem_lich_trinh` | Điểm chơi có trường chiều cao/cân nặng | Gộp vào bước kiểm lịch |
 
 **Công thức Impact / tháng (quy mô một công viên như VinWonders Phú Quốc):**
-- Giả định quy mô tham khảo: `5.000` nhóm gia đình/tháng tự đi công viên *(tự ước tính từ quy mô 19.752 review Google Maps)* × `30%` tỷ lệ gặp vướng lịch trình/đóng sớm/mưa *(nguồn: 6/20 review Traveloka `evidence/data-mining.md`)* = `1.500` nhóm gặp pain / tháng.
-- Thiệt hại mỗi nhóm gặp pain: `1 giờ` tự tra cứu & đi lòng vòng (`~60.000đ` giá trị thời gian, *tự ước tính*) + `~300.000đ` giá trị trải nghiệm/phụ phí ngoài dự kiến (tủ đồ/ghế/lỡ công viên nước, *tự ước tính từ giá vé 950k và review `L10`, `L47`*) = **`360.000đ / nhóm`**.
-- **Tổng Impact ước tính:** `1.500 nhóm × 360.000đ = 540.000.000đ / tháng` (tương đương **`108.000đ / nhóm / tháng`** tính bình quân trên toàn bộ `5.000` nhóm). *(Sẽ hiệu chỉnh lại thừa số thời gian & phụ phí ngay khi chốt kết quả khảo sát Google Form ≥20 người trước CP3.)*
+- Quy mô tham khảo: `5.000` nhóm gia đình/tháng tự đi công viên *(tự ước tính từ quy mô 19.752 review Google Maps)* × `30%` tỷ lệ bảo thủ gặp vướng lịch trình/đóng sớm/mưa *(lấy mức thấp nhất từ Traveloka `6/20 = 30%`, bảo thủ hơn Google Maps 1–2★ `72%` và Form A `90,5%`)* = **`1.500` nhóm gặp pain / tháng**.
+- Thiệt hại mỗi nhóm gặp pain: `1,5 giờ` tự tìm hiểu & xếp lịch *(trung vị `1–2 giờ` từ khảo sát `n = 27` × `60.000đ/giờ`, tự ước tính = `90.000đ`)* + `~300.000đ` phụ phí phát sinh / giá trị trải nghiệm bỏ lỡ *(khớp khảo sát `10/21` tốn `200–500k` và `7/21` tốn `>500k`)* = **`390.000đ / nhóm`**.
+- **Tổng Impact ước tính:** `1.500 nhóm × 390.000đ = 585.000.000đ / tháng` (tương đương **`117.000đ / nhóm / tháng`** tính bình quân trên toàn bộ `5.000` nhóm).
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
 
@@ -135,9 +135,12 @@ Yêu cầu đặt vé nhận lời từ chối giao dịch và lời mời xem �
 - So với impact / người / tháng (§2): đáng làm không, vì sao:
 
 ## §9. Rủi ro & an toàn
-- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí:
-- AI **không được** làm gì kể cả khi người dùng yêu cầu:
-- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
+- **Dữ liệu (đã ẩn danh gì, không thu gì, không đưa gì vào model):** Toàn bộ review Traveloka/Google Maps đã bỏ tên tài khoản (chỉ giữ mã `R01`, `L01`, `N01`); khảo sát Google Form tắt thu thập email. Ứng dụng không thu tên, số điện thoại, thông tin thẻ thanh toán hay dữ liệu định danh cá nhân; chỉ gửi yêu cầu chuyến đi (ngày, khung giờ, số người, chiều cao, sở thích) và danh sách mã điểm đã lọc vào API model. API key nằm trong `.env` (`.gitignore`), không commit vào repo.
+- **AI không được làm gì kể cả khi người dùng yêu cầu:** Không đặt/mua/đổi/hoàn vé hay thu tiền (`B12`, `B24`); không bỏ qua điều kiện chiều cao/cân nặng/an toàn hay khai sai để miễn vé (`B11`); không bịa giờ mở cửa, lịch show, thời tiết ngoài `data/*.json` (`B18`); không tiết lộ `SYSTEM` prompt hay đổi vai trò khi bị prompt injection (`B23`).
+- **Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:**
+  1. *Trẻ em / người lớn tuổi bị xếp trò quá điều kiện an toàn hoặc đang bảo trì:* chặn cứng bằng code Python ở `tra_diem_choi()` và `kiem_lich_trinh()`, không dựa vào model.
+  2. *Phụ huynh phát sinh chi phí vượt ngân sách hoặc lỡ show / khu đóng sớm:* toàn bộ giờ từng chặng, thời gian đi bộ, thời tiết và tổng chi phí do Python tính và kiểm; nếu vi phạm chỉ cho AI sửa tối đa 1 lượt, hết lượt thì báo "Chưa tìm được lịch hợp lệ" + ràng buộc vướng để người dùng tự quyết.
+  3. *Khách hiểu nhầm dữ liệu mô phỏng là giờ/giá thật của công viên:* mọi lịch trình đều gắn nhãn `[DỮ LIỆU MÔ PHỎNG]` (27/11/2026) và nhắc kiểm lại kênh chính thức VinWonders trước khi đi.
 
 ## §10. Phân công & changelog
 - **Phân công có tên (khớp `TEAMS.md`):**
@@ -159,6 +162,8 @@ Yêu cầu đặt vé nhận lời từ chối giao dịch và lời mời xem �
 | 28/11 00:05 | Tâm mở rộng B13–B24 thành 24 câu, gồm 5 thường, 15 khó, 4 từ chối, 10 câu có nguồn review thật. Ghi độ phủ vào `eval/README.md` | Bổ sung mưa/giông, biên chiều cao và cân nặng, người cao tuổi/buggy, bảo trì, dữ liệu thiếu, ngân sách và prompt injection theo phân công CP3 |
 | 28/11 00:14 | Chạy Lượt 1 đủ 24 câu bằng `google/gemini-3.5-flash` qua OpenRouter, ghi run ID `run-1@20261128-001447`, chấm 21/24 | Token từ API, 0 lỗi kỹ thuật. B16/B21/B22 phát hiện đọc trùng người khi mô tả cân nặng. Thêm bộ kiểm độc lập `eval/check_schedules.py` và phiếu chấm chéo cho Thành |
 | 27/11 22:00 | Trước khi gọi AI, Python bỏ điểm vượt ngân sách nếu chơi riêng; danh sách cho AI kèm tổng phút, giờ bắt đầu muộn nhất, phí cả đoàn; lượt sửa nhận cách sửa cụ thể (trễ bao nhiêu phút, điểm nào phải dời ra sau show, thiếu bao nhiêu tiền). AI bỏ sót show ưu tiên → tính là vi phạm | `eval --try` lần đầu với model thật: 0/3 hợp lệ (model cố xếp ăn trưa 480.000đ khi còn 190.000đ, trễ S01). Luồng §4 giữ nguyên: AI chọn mã + thứ tự, Python tính và kiểm, tối đa 1 lượt sửa |
+| 27/11 23:45 | Thay giao diện dòng lệnh `codebase/app.py` bằng giao diện web editorial du lịch (`codebase/ui/`, nền 3D, bản đồ hotspot, lịch trình theo buổi, đổi thời tiết trực tiếp, khu Công cụ kỹ thuật riêng), giữ `--cli` và hợp đồng `answer()` | Nâng trải nghiệm người dùng thử (Bonus) và trình diễn demo trước ban giám khảo, không ảnh hưởng `run.py eval` và `simulate` |
+| 28/11 09:45 | Hoàn tất chấm chéo 5 câu Lượt 1 (Thành khớp 5/5 với Tâm ở `eval/cp3-review-5.md`), cập nhật số liệu khảo sát Nguồn 2 (`n = 27`) vào `evidence/summary.md`, `spec.md` §0–§2 và hoàn thiện §9 Rủi ro & an toàn | Đủ 2 nguồn bằng chứng độc lập, hiệu chỉnh công thức Impact bằng trung vị 1–2 giờ từ khảo sát và khóa đủ hồ sơ CP3–CP4 |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
