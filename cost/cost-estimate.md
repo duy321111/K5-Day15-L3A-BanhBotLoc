@@ -40,9 +40,9 @@ Chi phí / task thành công = chi phí trung bình mỗi phiên ÷ tỉ lệ đ
 
 ## 3. So với impact
 
-- **Impact / người / tháng** (`spec.md` §2): ~**108.000đ / nhóm / tháng** bình quân trên 5.000 nhóm (≈ 360.000đ cho mỗi nhóm gặp pain — gồm ~1 giờ tự tra cứu, khớp khảo sát: trung vị 1–2 giờ, `evidence/survey/ket-qua.md`). Phần giá trị tiền của impact là *(tự ước tính)*.
-- **Chi phí / người / tháng** (cơ sở, `gemini-3.5-flash`): ~**673đ** ($0.0254) — khoảng **0,6%** impact; tổng ~3,37 triệu đ / tháng so với impact ~540 triệu đ / tháng.
-- **Kết luận một dòng — đáng làm không:** **Đáng làm** — chi phí model ở quy mô cơ sở chỉ ~673đ / gia đình / tháng, nhỏ hơn impact ước tính ~160 lần; kể cả kịch bản cao (20.000 gia đình, ~13,5 triệu đ / tháng) vẫn rất nhỏ so với giá một vé cổng (950.000đ).
+- **Impact / người / tháng** (`spec.md` §2): ~**117.000đ / nhóm / tháng** bình quân trên 5.000 nhóm (≈ 390.000đ cho mỗi nhóm gặp pain — gồm ~1,5 giờ tự tìm hiểu, theo trung vị 1–2 giờ của khảo sát `evidence/survey/ket-qua.md`). Phần giá trị tiền của impact là *(tự ước tính)*.
+- **Chi phí / người / tháng** (cơ sở, `gemini-3.5-flash`): ~**673đ** ($0.0254) — khoảng **0,6%** impact; tổng ~3,37 triệu đ / tháng so với impact ~585 triệu đ / tháng.
+- **Kết luận một dòng — đáng làm không:** **Đáng làm** — chi phí model ở quy mô cơ sở chỉ ~673đ / gia đình / tháng, nhỏ hơn impact ước tính ~170 lần; kể cả kịch bản cao (20.000 gia đình, ~13,5 triệu đ / tháng) vẫn rất nhỏ so với giá một vé cổng (950.000đ).
 
 ## 4. *(Muốn sâu hơn, không bắt buộc)*
 
