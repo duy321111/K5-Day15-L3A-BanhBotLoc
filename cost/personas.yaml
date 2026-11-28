@@ -3,10 +3,9 @@
 # Chạy: python run.py simulate --try   (10 phiên, kiểm khung — làm trước CP3)
 #       python run.py simulate         (đủ số phiên dưới đây — bản nộp CP4)
 #
-# BẢN NHÁP 27/11 tối — cập nhật trước CP4:
+# Bản nộp CP4 (28/11/2026):
 #   - share / số lượt hỏi: dựa trên khảo sát nguồn 2 (form A n = 21, form B n = 6, evidence/survey/ket-qua.md).
-#   - prices: CHƯA điền — chép từ further-reading/model-prices.md của repo đề (Tâm có bản local),
-#     đúng model Dũng nối trong .env. Còn chữ "(ví dụ)" ở dưới là cố ý để simulate nhắc.
+#   - prices: giá Standard của gemini-3.5-flash (model nhóm dùng) và gemini-3.5-flash-lite, xem 28/11/2026.
 
 sessions: 50        # số phiên mô phỏng — bản nộp ≥50
 seed: 42            # giữ cố định để chạy lại ra cùng chuỗi phiên
@@ -42,15 +41,15 @@ personas:           # ≥3 kiểu người dùng; share cộng lại = 1
     source: "Khảo sát form A: khi kế hoạch vỡ giữa ngày, 7/21 (33,3%) tự tra điện thoại tìm điểm thay thế (evidence/survey/ket-qua.md); Traveloka 6/20 review gặp quá rộng / mưa / đóng trò (evidence/data-mining.md). Share 0,3 theo hai tỉ lệ này; số phiên 2: (tự ước tính)."
 # Mỗi lượt hỏi lấy ngẫu nhiên một đầu vào trong eval/benchmark.csv (type thuong và kho, trừ persona có types riêng).
 
-prices:             # USD / 1 triệu token — chép từ further-reading/model-prices.md của repo đề. ≥2 mức model
-  - model: gemini-3.1-flash-lite
-    input: 0.25
-    output: 1.50
-    source: "(ví dụ) CHƯA ĐIỀN — chép giá đúng model Dũng dùng từ model-prices.md + ngày xem"
-  - model: gemini-4-hydrogen
+prices:             # USD / 1 triệu token, mức Standard (trả phí). ≥2 mức model
+  - model: gemini-3.5-flash          # model nhóm đang dùng (đo token trên model này)
     input: 1.50
-    output: 7.50
-    source: "(ví dụ) CHƯA ĐIỀN — chép giá mức model thứ hai từ model-prices.md + ngày xem"
+    output: 9.00
+    source: "https://openrouter.ai/google/gemini-3.5-flash (dòng Google AI Studio $1.50 vào / $9 ra; cùng mức với bảng giá bên thứ ba) · xem 28/11/2026"
+  - model: gemini-3.5-flash-lite     # mức rẻ hơn để so sánh
+    input: 0.30
+    output: 2.50
+    source: "https://aistudio.google.com/docs/pricing (Standard: vào $0.30, ra $2.50 gồm token suy nghĩ) · xem 28/11/2026"
 
 usd_to_vnd:         # tuỳ chọn: điền thì bản tóm tắt in thêm tiền Việt
   rate:

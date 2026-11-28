@@ -1,0 +1,249 @@
+﻿run_id,session,persona,turns,inputs,model,model_calls,tool_calls,tokens_in,tokens_out,latency_s,error,tokens_by_model
+simulate-1@20261128-102706,S001,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",gemini-3.5-flash,4,34,9885,2232,29.095,,"{""gemini-3.5-flash"": {""in"": 9885, ""out"": 2232}}"
+simulate-1@20261128-102706,S002,xep_mot_lan,2,"Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00.  ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,4,0,0,0.012,,{}
+simulate-1@20261128-102706,S003,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",gemini-3.5-flash,1,13,2612,1172,17.243,,"{""gemini-3.5-flash"": {""in"": 2612, ""out"": 1172}}"
+simulate-1@20261128-102706,S004,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",gemini-3.5-flash,3,9,2382,748,27.815,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede","{""gemini-3.5-flash"": {""in"": 2382, ""out"": 748}}"
+simulate-1@20261128-102706,S005,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,2,16,0,0,23.474,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S006,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,3,16,0,0,35.229,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S007,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu",,2,8,0,0,23.194,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S008,so_sanh_nhieu_phuong_an,4,"Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,3,12,0,0,35.083,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S009,xep_mot_lan,2,"Ngày 03/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00. ",,0,4,0,0,0.011,,{}
+simulate-1@20261128-102706,S010,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu",,1,8,0,0,11.631,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S011,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố",,2,8,0,0,23.294,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S012,so_sanh_nhieu_phuong_an,4,"Ngày 03/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,16,0,0,11.718,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S013,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu",,1,8,0,0,11.574,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S014,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu",,2,8,0,0,23.069,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S015,doi_lich_trong_ngay,2,"Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00.  ‖ Ngày 04/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,1,0,0,0.003,,{}
+simulate-1@20261128-102706,S016,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,8,0,0,11.522,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S017,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,0,4,0,0,0.003,,{}
+simulate-1@20261128-102706,S018,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố ‖ Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi",,2,8,0,0,23.006,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S019,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu",,2,8,0,0,23.073,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S020,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,2,16,0,0,23.151,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S021,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 03/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,1,8,0,0,11.541,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S022,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,8,0,0,11.576,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S023,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,4,16,0,0,46.194,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S024,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,3,16,0,0,34.742,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S025,xep_mot_lan,2,"Ngày 04/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 03/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,5,0,0,0.003,,{}
+simulate-1@20261128-102706,S026,doi_lich_trong_ngay,2,"Ngày 04/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 03/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,5,0,0,0.002,,{}
+simulate-1@20261128-102706,S027,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,4,0,0,11.533,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S028,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,8,0,0,11.519,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S029,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu",,0,8,0,0,0.002,,{}
+simulate-1@20261128-102706,S030,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu",,3,12,0,0,35.133,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S031,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00.  ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,2,8,0,0,23.076,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S032,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố",,1,8,0,0,11.555,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S033,xep_mot_lan,2,"Ngày 03/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu",,0,8,0,0,0.002,,{}
+simulate-1@20261128-102706,S034,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,8,0,0,11.605,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S035,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00. ",,0,4,0,0,0.002,,{}
+simulate-1@20261128-102706,S036,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00.  ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,2,12,0,0,23.034,"T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S037,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,8,0,0,11.562,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S038,so_sanh_nhieu_phuong_an,4,"Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu",,4,16,0,0,46.17,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S039,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 04/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,5,0,0,0.002,,{}
+simulate-1@20261128-102706,S040,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu",,1,8,0,0,11.563,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S041,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,2,8,0,0,23.046,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S042,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 02/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,3,16,0,0,34.543,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S043,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, 2 người lớn và 1 bé đi VinWonders Phú Quốc từ 10:00 đến 17:00.  ‖ Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,2,12,0,0,23.073,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T4 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S044,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,8,0,0,11.659,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S045,xep_mot_lan,2,"Ngày 04/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,1,5,0,0,11.777,"T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S046,doi_lich_trong_ngay,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,8,0,0,0.002,,{}
+simulate-1@20261128-102706,S047,xep_mot_lan,2,"Ngày 04/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu",,0,5,0,0,0.002,,{}
+simulate-1@20261128-102706,S048,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 130 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 145 cm đi VinWonders Phú Qu",,1,8,0,0,11.74,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S049,so_sanh_nhieu_phuong_an,4,"Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 95 cm, đi VinWonders Phú Qu ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 110 cm, đi VinWonders Phú Q",,2,16,0,0,23.501,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T3 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
+simulate-1@20261128-102706,S050,xep_mot_lan,2,"Ngày 01/12/2026, gia đình có 2 người lớn, 1 người cao tuổi và 1 bé cao 110 cm đi ‖ Ngày 01/12/2026, gia đình có 2 người lớn và 1 bé cao 99 cm đi VinWonders Phú Quố",,2,8,0,0,23.514,"T1 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede; T2 RuntimeError: HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede",{}
