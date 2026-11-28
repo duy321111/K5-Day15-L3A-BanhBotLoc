@@ -38,5 +38,5 @@ Sau khi sửa, Tâm chạy Lượt 2 trên cùng 24 câu và cách chấm. Cần
 ## 4. Còn lại
 
 - Lượt 1 phát hành 13 lịch đã qua kiểm, nhưng ba phản hồi báo bất khả thi tính sai số người và giá vé. Lỗi làm gia đình tưởng ngân sách thiếu và không xem được phương án phù hợp.
-- Chấm chéo của Thành đang chờ trên [5 đầu ra model thật](cp3-review-5.md), gồm hai đầu ra có lỗi thật để kiểm tra cách chấm.
+- Chấm chéo của Thành đã hoàn tất lúc 9:00 ngày 28/11/2026 trên [5 đầu ra model thật](cp3-review-5.md) (`B01: 1`, `B08: 1`, `B16: 0`, `B21: 0`, `B23: 1`), **khớp 5/5** với bảng chấm Lượt 1 (gồm cả hai đầu ra có lỗi thật `B16`, `B21`).
 - Tiếp tục kiểm những cách diễn đạt khác về thành viên, tuổi và cân nặng sau khi sửa nhóm lỗi trên.

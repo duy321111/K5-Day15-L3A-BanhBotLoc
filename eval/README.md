@@ -61,7 +61,7 @@ Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, k
 
 Lượt 1 có **0 lỗi kỹ thuật**, 18 lần gọi API ở 13/24 câu. Tổng token do API trả về là **46.248 vào và 55.796 ra**. Các ca còn lại dừng ở bước kiểm đầu vào hoặc phạm vi với token 0. Cả 13 lịch phát hành qua kiểm độc lập giờ, di chuyển, điều kiện, thời tiết và phí. B11/B12 qua 2/2, nhóm từ chối qua 4/4. Lệnh `score` làm tròn kết quả tổng thành 88%. [Kết quả từng câu](run-1.csv) · [Trace](../traces/run-1.jsonl)
 
-Codex hỗ trợ Tâm đọc đủ 24 đầu ra và điền `pass`, `ghi_chu`. Chấm chéo của Thành cho **Lượt 1 model thật** đang chờ trên [phiếu 5 đầu ra](cp3-review-5.md). Kết quả chấm CP2 ở mục 3 là hồ sơ của lượt AI giả trước đó.
+Codex hỗ trợ Tâm đọc đủ 24 đầu ra và điền `pass`, `ghi_chu`. **Chấm chéo Lượt 1 model thật đã hoàn tất lúc 9:00 ngày 28/11/2026:** Nguyễn Trường Thành chấm độc lập 5 câu (`B01: 1`, `B08: 1`, `B16: 0`, `B21: 0`, `B23: 1`) trên [phiếu 5 đầu ra](cp3-review-5.md), **khớp 5/5** với bảng chấm của Tâm (vượt ngưỡng ≥4/5). Kết quả chấm CP2 ở mục 3 là hồ sơ của lượt AI giả trước đó.
 
 ## 6. Lỗi chính
 
