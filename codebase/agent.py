@@ -347,6 +347,29 @@ def _doc_gio(t, mo, dong):
     return t, vao, roi
 
 
+# Cụm số người ngay sau đó là cân nặng ("1 người lớn nặng 120 kg") hoặc đứng sau "trong đó" chỉ mô tả một thành
+# viên đã khai, không phải thêm người.
+_SAU_LA_CAN_NANG = re.compile(r"\s*(?:thì|có|là)?\s*(?:hơi|khá|rất)?\s*(?:cân nặng|nặng|\d{2,3}\s*(?:kg|ký|cân)"
+                              + HET + ")")
+_TRUOC_LA_TRONG_DO = re.compile(r"(?:trong đó|trong số đó|trong số|trong nhóm|trong đoàn)\s*(?:có)?\s*$")
+
+
+def _dem_nguoi(t, pattern):
+    """Đếm số người một nhóm (người lớn, người già, trẻ). Lần nhắc chỉ mô tả thành viên — vd "2 người lớn và 1 bé …
+    Có 1 người lớn nặng 120 kg" — không cộng thêm, trừ khi nhóm đó không có lần khai nào khác.
+    → (chuỗi đã xoá, số người | None nếu không nhắc tới)."""
+    def lay(m):
+        mo_ta = bool(_SAU_LA_CAN_NANG.match(m.string, m.end())
+                     or _TRUOC_LA_TRONG_DO.search(m.string[max(0, m.start() - 20):m.start()]))
+        return _so(m.group(1)), mo_ta
+
+    t, ra = _gom(t, pattern, lay)
+    if not ra:
+        return t, None
+    khai = [n for _, (n, mo_ta) in ra if not mo_ta]
+    return t, sum(khai) if khai else sum(n for _, (n, _) in ra)
+
+
 def _doc_doan(t, cao):
     """Thành phần đoàn. → (dict đoàn, [thông tin còn thiếu])."""
     thieu = []
@@ -354,21 +377,19 @@ def _doc_doan(t, cao):
     n_gia_tuoi = sum(1 for _, a in tuoi if a >= 60)
 
     gia = 0
-    t, ra = _gom(t, NUM + r"\s*(?:người già|người lớn tuổi|người cao tuổi|cụ)" + HET, lambda m: _so(m.group(1)))
-    gia += sum(v for _, v in ra)
+    t, n = _dem_nguoi(t, NUM + r"\s*(?:người già|người lớn tuổi|người cao tuổi|cụ)" + HET)
+    gia += n or 0
     t, ra = _gom(t, r"ông bà", lambda m: 2)
     gia += sum(v for _, v in ra)
     t, ra = _gom(t, r"(?:ông|bà)\s*(?:nội|ngoại)|cụ ông|cụ bà", lambda m: 1)
     gia += sum(v for _, v in ra)
 
-    t, ra = _gom(t, NUM + r"\s*(?:bé|trẻ em|trẻ nhỏ|trẻ|đứa con|con|cháu|em bé|đứa trẻ|đứa nhỏ|nhóc|bạn nhỏ)" + HET,
-                 lambda m: _so(m.group(1)))
-    n_tre = sum(v for _, v in ra) if ra else None
+    t, n_tre = _dem_nguoi(t, NUM + r"\s*(?:bé|trẻ em|trẻ nhỏ|trẻ|đứa con|con|cháu|em bé|đứa trẻ|đứa nhỏ|nhóc|bạn nhỏ)"
+                          + HET)
     co_tu_tre = bool(re.search(r"(?<![^\W\d_])(?:bé|trẻ em|trẻ nhỏ|em bé|con trai|con gái|con nhỏ|con tôi|con mình"
                                r"|con em|các con|cháu|nhóc|bạn nhỏ)" + HET, t))
 
-    t, ra = _gom(t, NUM + r"\s*(?:người lớn|nl)" + HET + r"(?!\s*tuổi)", lambda m: _so(m.group(1)))
-    n_lon = sum(v for _, v in ra) if ra else None
+    t, n_lon = _dem_nguoi(t, NUM + r"\s*(?:người lớn|nl)" + HET + r"(?!\s*tuổi)")
     t, ra = _gom(t, r"(?:tôi|mình|em|anh|chị|tớ)\s*(?:và|với|cùng|\+)\s*" + NUM + r"\s*(?:người bạn|đứa bạn|bạn)" + HET,
                  lambda m: _so(m.group(1)) + 1)
     if not ra:
@@ -619,6 +640,10 @@ def _du_lieu_cho_ai(yc, tt, shows, ung_vien, ve_cong):
     ds.append("Đoàn: %s · Ngân sách còn lại sau vé cổng: %s" % (mo_ta_doan(yc), con_lai))
     ds.append("Sở thích khách nêu: %s · Show PHẢI giữ (Python đã kiểm xem được cùng nhau): %s" % (
         ", ".join(yc["so_thich_noi_ro"]) or "không nêu", ", ".join(yc["show_giu"]) or "không có"))
+    if yc["diem_muon"]:
+        nem = [a["id"] for a in ung_vien if a["id"] in yc["diem_muon"]]
+        ds.append("Điểm khách nêu đích danh còn đi được (ưu tiên hơn sở thích chung — giữ ít nhất một nếu kịp giờ và đủ "
+                  "tiền): %s" % (", ".join(nem) or "không có (điểm khách nêu đã bị loại theo điều kiện / ngân sách)"))
     ds.append("Thời tiết:")
     ds += ["- %s–%s %s · ngoài trời: %s" % (k["start"], k["end"], k["condition"], "được" if k["outdoor_allowed"] else "KHÔNG")
            for k in tt["khung"]]
@@ -636,7 +661,8 @@ def _du_lieu_cho_ai(yc, tt, shows, ung_vien, ve_cong):
     ds += ["- %s | %s | %s | %s–%s | %d' (%d+%d) | %s | %s | %s | %s%s" % (
         a["id"], a["ten"], a["khu"], a["mo"], a["dong"], a["cho"] + a["choi"], a["cho"], a["choi"],
         gio(phut(a["dong"]) - a["cho"] - a["choi"]), "trong nhà" if a["trong_nha"] else "ngoài trời",
-        tien(a["_phi_doan"]) if a["_phi_doan"] else "0", ",".join(a["nhan"]), " *" if a["khop_so_thich"] else "")
+        tien(a["_phi_doan"]) if a["_phi_doan"] else "0", ",".join(a["nhan"]),
+        (" *" if a["khop_so_thich"] else "") + (" (khách nêu)" if a["id"] in yc["diem_muon"] else ""))
         for a in ung_vien]
     khu = thong_tin_cong_vien()["zones"]
     ds.append("Phút di chuyển giữa phân khu (%s):" % ("xe điện" if yc["xe_dien"] else "đi bộ"))
@@ -669,6 +695,26 @@ def _mo_ta_loi(kq):
     dong += ["- %s: %s%s" % (e["id"] or "toàn lịch", e["loi"], (" → " + e["goi_y"]) if e.get("goi_y") else "")
              for e in kq["loi"]]
     dong.append("Trả JSON mới đã sửa hết các vi phạm trên (đổi điểm, đổi thứ tự hoặc bớt điểm). Tự cộng lại giờ.")
+    return "\n".join(dong)
+
+
+def _diem_nen_giu(yc, kq, ung_vien):
+    """Lịch đã hợp lệ nhưng chưa có điểm nào khách nêu đích danh (còn đi được) → [mã Python chèn thử vào lịch mà vẫn
+    hợp lệ về giờ và tiền]. Rỗng = không cần sửa (đã giữ một điểm, khách không nêu điểm, hoặc chèn vào là vỡ lịch)."""
+    nem = [a["id"] for a in ung_vien if a["id"] in yc["diem_muon"]]
+    thu_tu = [m["id"] for m in kq["lich"]]
+    if not nem or set(nem) & set(thu_tu):
+        return []
+    return [ma for ma in nem if any(_kiem(thu_tu[:i] + [ma] + thu_tu[i:], yc)["hop_le"] for i in range(len(thu_tu) + 1))]
+
+
+def _mo_ta_thieu_diem(kq, them):
+    dong = ["Lần đề xuất trước hợp lệ (Python đã tính giờ):"]
+    dong += ["- %s–%s %s (đi %d', chờ %d')" % (m["bat_dau"], m["ket_thuc"], m["id"], m["di_chuyen"], m["cho"]) for m in kq["lich"]]
+    dong.append("NHƯNG chưa có điểm nào khách nêu đích danh. Python đã kiểm: chèn %s vào lịch trên vẫn đúng giờ và đủ tiền."
+                % " hoặc ".join(them))
+    dong.append("Trả JSON mới có thêm ít nhất một điểm đó (giữ nguyên các show PHẢI giữ; bớt điểm khác nếu cần). "
+                "Tự cộng lại giờ.")
     return "\n".join(dong)
 
 
@@ -962,6 +1008,7 @@ def answer(text: str) -> dict:
     thong_diep = "<du_lieu_da_kiem>\n%s\n</du_lieu_da_kiem>\n<yeu_cau_khach>\n%s\n</yeu_cau_khach>\nTrả JSON." % (
         _du_lieu_cho_ai(yc, tt, shows, ung_vien_ai, ve_cong), (text or "").strip()[:1500])
     ke_hoach, kq, dung_ai_gia = None, None, False
+    du_phong = None  # lịch hợp lệ nhưng thiếu điểm khách nêu — giữ lại nếu lượt sửa không ra lịch hợp lệ
     for lan in range(1, MAX_ATTEMPTS + 1):
         reply = call_model(SYSTEM, thong_diep, json_mode=True)
         if reply.get("model") == "fake":  # DEMO: chưa nối model → AI giả (ai_gia.py) xếp thứ tự thay model
@@ -982,12 +1029,22 @@ def answer(text: str) -> dict:
             kq["loi"] += [{"id": m, "loi": "thiếu show gia đình ưu tiên (PHẢI giữ)"} for m in thieu_show]
             kq["hop_le"] = False
         if kq["hop_le"]:
+            them = _diem_nen_giu(yc, kq, ung_vien_ai) if lan < MAX_ATTEMPTS else []
+            if them:
+                du_phong = (ke_hoach, kq)
+                note("lượt %d: lịch hợp lệ nhưng chưa có điểm khách nêu; Python kiểm chèn được %s → nhờ AI sửa"
+                     % (lan, them))
+                thong_diep += "\n\n" + _mo_ta_thieu_diem(kq, them)
+                continue
             note("lượt %d: lịch hợp lệ" % lan)
             break
         note("lượt %d: %d vi phạm — %s" % (lan, len(kq["loi"]), "; ".join("%s %s" % (e["id"] or "toàn lịch", e["loi"])
                                                                          for e in kq["loi"])))
         thong_diep += "\n\n" + _mo_ta_loi(kq)
 
+    if (ke_hoach is None or not kq["hop_le"]) and du_phong:
+        ke_hoach, kq = du_phong
+        note("lượt sửa chưa ra lịch hợp lệ → giữ lịch hợp lệ của lượt trước")
     if ke_hoach is None or not kq["hop_le"]:
         note("dừng B5: hết lượt sửa, chưa có lịch hợp lệ")
         return {"output": _chua_tim_duoc(kq if ke_hoach else None, mot_phan, dung_ai_gia)}
