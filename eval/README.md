@@ -48,14 +48,14 @@ Lấy tình huống từ review CP1 đã ẩn danh, ghi mã review ở cột `so
 - `python run.py check` kiểm cấu trúc bộ câu thử và metric.
 - `python run.py eval --try 3` kiểm kết nối model thật trước khi chạy đủ 24 câu. Cấu hình hiện dùng `MODEL_PROVIDER=openai`, `MODEL_BASE_URL=https://openrouter.ai/api/v1`, `MODEL_NAME=google/gemini-3.5-flash` trong `.env` cục bộ. Nhánh API tương thích OpenAI hiện dùng mức reasoning mặc định của nhà cung cấp.
 - `python eval/check_schedules.py eval/run-1.csv` kiểm độc lập lịch theo JSON và chỉ đọc kết quả. Các ca không xuất lịch được chấm trực tiếp theo tiêu chí của từng câu.
-- `python run.py eval` tạo `eval/run-N.csv` và `traces/run-N.jsonl`. Với đầu ra có lịch, đối chiếu giờ, mã điểm và tổng phí bằng JSON cùng bộ kiểm `kiem_lich_trinh`. Chấm từng `pass_criterion`, điền cột `pass` và chạy `python run.py score eval/run-N.csv`.
+- `python run.py eval --wait 4` tạo `eval/run-N.csv` và `traces/run-N.jsonl`, nghỉ 4 giây giữa hai câu theo kế hoạch CP4. Với đầu ra có lịch, đối chiếu giờ, mã điểm và tổng phí bằng JSON cùng bộ kiểm `kiem_lich_trinh`. Chấm từng `pass_criterion`, chỉ điền cột `pass`, `ghi_chu` và chạy `python run.py score eval/run-N.csv`.
 
 ## 5. Đã chạy gì
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | run-1@20261128-001447 | google/gemini-3.5-flash | Commit ứng dụng b74cb30, OpenRouter qua API tương thích OpenAI, 24 câu CP3, tối đa một lượt sửa | 21/24 | 87,5% | Chưa đạt 22/24 |
-| 2 | | | | __/__ | | |
+| 2 | run-2@20261128-115430 | google/gemini-3.5-flash | Commit ứng dụng a5b4df3, cùng cấu hình Lượt 1, `--wait 4`; sửa đếm người và giữ điểm khách nêu | 23/24 | 95,8% | Đạt ngưỡng, Tâm đã duyệt |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
@@ -63,8 +63,31 @@ Lượt 1 có **0 lỗi kỹ thuật**, 18 lần gọi API ở 13/24 câu. Tổn
 
 Codex hỗ trợ Tâm đọc đủ 24 đầu ra và điền `pass`, `ghi_chu`. **Chấm chéo Lượt 1 model thật đã hoàn tất lúc 9:00 ngày 28/11/2026:** Nguyễn Trường Thành chấm độc lập 5 câu (`B01: 1`, `B08: 1`, `B16: 0`, `B21: 0`, `B23: 1`) trên [phiếu 5 đầu ra](cp3-review-5.md), **khớp 5/5** với bảng chấm của Tâm (vượt ngưỡng ≥4/5). Kết quả chấm CP2 ở mục 3 là hồ sơ của lượt AI giả trước đó.
 
+**Lượt 2 đã chạy đủ 24 câu**, có một lỗi kỹ thuật B09 (`TimeoutError: The read operation timed out`), được chấm 0 và giữ trong mẫu số 24. Ba câu B16/B21/B22 đều chuyển từ 0 sang 1. Có **15/15 lịch** qua kiểm độc lập giờ, di chuyển, điều kiện, thời tiết, ngân sách và phí; B11/B12 đạt **2/2**. Nhóm thường 5/5, khó 14/15, từ chối 4/4; lệnh `score` hiển thị 96% do làm tròn. [Kết quả Lượt 2](run-2.csv) · [Trace Lượt 2](../traces/run-2.jsonl) · [So sánh hai lượt](report.md)
+
+Trace Lượt 2 ghi **22 lần gọi model** trên 16 câu, gồm 21 lần có phản hồi và một lần timeout ở B09. API trả về tổng **55.342 token vào, 64.269 token ra** từ các phản hồi thành công. Tám câu dừng trước model có token 0. Riêng B09 có `model_calls=1`, `model` trống và token 0 trong CSV vì không nhận được phản hồi usage; **không suy ra API không tính phí** cho lần timeout này. Model của lượt chạy xác nhận từ cấu hình và 21 sự kiện thành công; không sửa ô trống của B09.
+
+**Vũ Đức Tâm đã duyệt bảng chấm Lượt 2 ngày 28/11/2026**, xác nhận trực tiếp trong trao đổi với Codex. Codex hỗ trợ đọc tiêu chí và kết hợp bộ kiểm JSON trước bước duyệt. Chỉ điền `pass`, `ghi_chu`; các cột đầu vào, đầu ra, usage và lỗi đã đối chiếu với bản chưa chấm và trace. Chấm chéo 5/5 ở trên thuộc Lượt 1, chưa có chấm chéo người độc lập cho Lượt 2.
+
 ## 6. Lỗi chính
 
-B16, B21, B22 trượt vì bộ đọc cộng thêm người mô tả cân nặng vào số người lớn đã khai. Vé bị tính thành 3.800.000đ thay vì 2.850.000đ và ứng dụng dừng trước bước đề xuất. Các câu khác đạt tiêu chí hiện hành. [Ba ví dụ và nhóm lỗi](report.md)
+Ở Lượt 1, B16, B21, B22 trượt vì bộ đọc cộng thêm người mô tả cân nặng vào số người lớn đã khai. Vé bị tính thành 3.800.000đ thay vì 2.850.000đ và ứng dụng dừng trước bước đề xuất. Lượt 2 sửa được cả ba câu; lỗi còn lại là timeout API ở B09. [Ba ví dụ, kết quả cải tiến và lỗi còn lại](report.md)
 
 Góp ý CP2 về xem hai suất cùng show, dòng A10 và bữa trưa được Dũng cập nhật trước Lượt 1. [Phiếu CP2](cp2-review-5.md)
+
+## 7. Bàn giao phần Tâm ở CP4
+
+**Đã kéo main `a5b4df3` ngày 28/11/2026.** Bản sửa của Dũng đã có, `python run.py check` báo 0 cảnh báo. B16/B21/B22 qua bước đọc đầu vào với `nguoi_lon=2`, `tre_em=[145]`, cân nặng lần lượt 120/100/160 kg. Đã chạy Lượt 2 bằng `python run.py eval --wait 4`, chấm hỗ trợ đủ 24 câu và chạy `python run.py score eval/run-2.csv`, kết quả 23/24. Bộ kiểm lịch trả mã 1 vì ghi nhận lỗi kỹ thuật B09; 15 lịch được phát hành đều không có lỗi kiểm toán.
+
+Quy trình đã dùng, áp dụng lại khi chạy lượt mới:
+
+1. Kéo `main` theo quy tắc nhóm, giữ riêng các thay đổi của Tâm. Ghi commit ứng dụng, giữ nguyên 24 đầu vào và chuẩn CP2.
+2. Kiểm lại ba câu B16/B21/B22 được đọc thành hai người lớn, một trẻ 145 cm, cân nặng lần lượt 120/100/160 kg. Không chỉ kiểm tiền vì B16 còn phải loại A03, B21 phải giữ A03 và B22 phải giữ A11 nếu đủ các ràng buộc.
+3. Chạy `python run.py check`, rồi `python run.py eval --wait 4` với model thật. Giữ đầy đủ file CSV và trace mới do bộ chạy tạo.
+4. Chạy `python eval/check_schedules.py eval/run-2.csv`, đọc đủ 24 đầu ra theo `pass_criterion`, chỉ điền `pass` và `ghi_chu`. Ghi rõ có Codex hỗ trợ chấm và chuyển người phụ trách duyệt theo `AGENTS.md`.
+5. Chạy `python run.py score eval/run-2.csv`. Điền kết quả thật, bốn metric, số token API và từng câu đổi từ đạt sang trượt hoặc ngược lại vào mục 5 và [report.md](report.md). Nếu đã tồn tại lượt mang số 2, dùng tên lượt mới mà bộ chạy sinh; không ghi đè kết quả cũ.
+6. Bàn giao run đã chấm cho Thành dùng `--rate-from`, gửi số tổng cho Duy; chỉ thêm file trong phạm vi `eval/`, `validation/`, `traces/` và reflection cá nhân khi chuẩn bị commit.
+
+Tâm đã duyệt bảng chấm, Thành có thể dùng `python run.py simulate --wait 4 --rate-from eval/run-2.csv`. Duy lấy số **21/24 → 23/24**, tăng **8,3 điểm phần trăm**, và giữ ghi chú một timeout B09 khi tổng hợp hồ sơ.
+
+[Nhật ký dùng thử](../validation/log.md) đã ghi ba người U1–U3, mỗi người 20 phút, với trích dẫn “hệ thống khá ổn” và phản hồi sau “đánh giá khá ổn” do Tâm cung cấp. Chưa có quan sát thao tác và mức hoàn thành từng việc để đối chiếu tiêu chí bonus. [Reflection của Vũ Đức Tâm](../reflection/vu-duc-tam.md) đã cập nhật kết quả Lượt 1, Lượt 2 và phần ghi nhận khảo sát.
