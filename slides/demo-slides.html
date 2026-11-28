@@ -5,12 +5,12 @@
   <title>BanhBotLoc — Demo Slides CP4 (VinWonders Phú Quốc AI Planner)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     @page { size: 13.333in 7.5in; margin: 0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-family: 'Lora', Georgia, serif;
       background: #E2DDD2;
       color: #1B2C3B;
       -webkit-print-color-adjust: exact;
@@ -51,8 +51,8 @@
       color: #0C6B97;
     }
     h1, h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 500;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
       color: #14364C;
     }
     h1 { font-size: 46px; line-height: 1.18; }
@@ -74,7 +74,7 @@
       padding: 22px 24px;
     }
     .stat-big {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Lora', Georgia, serif;
       font-size: 38px;
       font-weight: 600;
       color: #0C6B97;
@@ -259,44 +259,46 @@
       <thead><tr><th>Lượt</th><th>Run ID</th><th>Model</th><th>Thay đổi chính</th><th>Đạt / Tổng</th><th>Thường / Khó / Từ chối</th><th>Chuẩn (≥22/24)</th></tr></thead>
       <tbody>
         <tr><td><strong>Lượt 1</strong></td><td><code>run-1@20261128-001447</code></td><td><code>google/gemini-3.5-flash</code></td><td>Bản gốc CP3 (OpenRouter, 0 lỗi kỹ thuật)</td><td><strong>21/24 (87,5%)</strong></td><td>5/5 · 12/15 · 4/4</td><td>Chưa đạt</td></tr>
-        <tr><td><strong>Lượt 2</strong></td><td><code>[Cập nhật sau run-2]</code></td><td><code>google/gemini-3.5-flash</code></td><td>Sửa bug đếm trùng người khi có cân nặng (`B16, B21, B22`)</td><td><strong>__/24 (__%)</strong></td><td>__/5 · __/15 · __/4</td><td>[Cập nhật]</td></tr>
+        <tr><td><strong>Lượt 2</strong></td><td><code>run-2@20261128-115430</code></td><td><code>google/gemini-3.5-flash</code></td><td>Sửa bug đếm cân nặng (`a5b4df3`): B16/B21/B22 đều đạt</td><td><strong>23/24 (95,8%)</strong></td><td>5/5 · 14/15 · 4/4</td><td><span class="pill" style="background:#E7F4EC;color:#166534">Đạt chuẩn</span></td></tr>
       </tbody>
     </table>
     <div class="grid-2">
       <div class="box">
         <strong style="display:block;margin-bottom:8px">Độ tin cậy của phép đo</strong>
         <ul>
-          <li><strong>Bộ câu thử:</strong> 24 câu (10/24 từ review thật), `python run.py check` báo 0 lỗi.</li>
-          <li><strong>Kiểm độc lập bằng code:</strong> 13/13 lịch phát hành Lượt 1 qua 100% kiểm giờ, di chuyển, chiều cao và tổng phí.</li>
-          <li><strong>Chấm chéo người thật:</strong> Thành chấm độc lập 5 câu (`B01, B08, B16, B21, B23`) — <strong>khớp 5/5</strong> với Tâm (`eval/cp3-review-5.md`).</li>
+          <li><strong>Tăng +8,3 điểm % (21/24 → 23/24):</strong> cả 3 câu trượt Lượt 1 (<code>B16, B21, B22</code>) đều đạt ở Lượt 2.</li>
+          <li><strong>Kiểm độc lập 100%:</strong> 15/15 lịch phát hành Lượt 2 qua kiểm giờ, di chuyển, chiều cao và tổng phí; 4/4 từ chối &amp; 2/2 tấn công bị chặn.</li>
+          <li><strong>Chấm chéo người thật:</strong> Thành chấm độc lập 5 câu Lượt 1 — <strong>khớp 5/5</strong> với Tâm (<code>eval/cp3-review-5.md</code>).</li>
         </ul>
       </div>
       <div class="box">
-        <strong style="display:block;margin-bottom:8px">Phân tích lỗi chính ở Lượt 1</strong>
-        <p style="font-size:13.5px;color:#516270;line-height:1.55">Cả 3 câu trượt (<code>B16</code>, <code>B21</code>, <code>B22</code>) chung 1 nguyên nhân ở bộ đọc đầu vào: cụm <em>“có 1 người lớn nặng 100/120/160 kg”</em> bị cộng thêm thành người lớn thứ 3 → vé cổng bị tính thành <code>3.800.000đ</code> thay vì <code>2.850.000đ</code> và báo bất khả thi sớm. Đã định vị chính xác để sửa cho Lượt 2.</p>
+        <strong style="display:block;margin-bottom:8px">Ghi nhận trung thực lỗi còn lại ở Lượt 2</strong>
+        <p style="font-size:13.5px;color:#516270;line-height:1.55">Duy nhất câu <code>B09</code> trượt do lỗi kỹ thuật <code>TimeoutError</code> (126,67 giây, output rỗng) — nhóm giữ nguyên câu trượt trong mẫu số 24, không thay bằng Lượt 1. Hướng xử lý tiếp theo: tối ưu timeout + retry có giới hạn và đồng bộ chú thích giới hạn cân nặng phao đôi ở <code>A11</code>.</p>
       </div>
     </div>
-    <div class="slide-foot"><span>Nguồn: eval/README.md · eval/report.md · eval/cp3-review-5.md</span><span>5 / 8</span></div>
+    <div class="slide-foot"><span>Nguồn: eval/README.md · eval/report.md · eval/run-2.csv</span><span>5 / 8</span></div>
   </section>
 
   <!-- SLIDE 6: CHI PHÍ -->
   <section class="slide">
     <div class="slide-top"><span class="kicker">06 · CHI PHÍ KHI DÙNG THẬT (UNIT ECONOMICS)</span><span>BanhBotLoc · VinWonders Phú Quốc</span></div>
-    <h2>Mô phỏng ≥50 phiên thực tế — So sánh chi phí API với Impact 117.000đ/nhóm</h2>
+    <h2>Chỉ ~633đ / task thành công — bằng ~0,6% Impact bình quân mỗi gia đình</h2>
     <div class="grid-3" style="margin-bottom:18px">
-      <div class="box-dark"><div class="kicker" style="color:#9ED6EB">CHI PHÍ / TASK THÀNH CÔNG (CƠ SỞ)</div><div class="stat-big" style="margin:8px 0">$[Cập nhật]</div><div class="stat-lbl">Model: [Tên model từ simulate] · Tỉ lệ đạt: [run-2]</div></div>
-      <div class="box"><div class="kicker">CHI PHÍ / THÁNG (KỊCH BẢN CƠ SỞ)</div><div class="stat-big" style="margin:8px 0">$[Cập nhật]</div><div class="stat-lbl">Thấp: $[__] · Cơ sở: $[__] · Cao: $[__]</div></div>
-      <div class="box"><div class="kicker">IMPACT BÌNH QUÂN (§2)</div><div class="stat-big" style="margin:8px 0">117.000 đ</div><div class="stat-lbl">Mỗi nhóm gia đình/chuyến — cao gấp nhiều lần chi phí API</div></div>
+      <div class="box-dark"><div class="kicker" style="color:#9ED6EB">CHI PHÍ / TASK THÀNH CÔNG</div><div class="stat-big" style="margin:8px 0">$0.0239 (~633đ)</div><div class="stat-lbl">Model: <code>gemini-3.5-flash</code> · tỉ lệ đạt 88% (run-1)</div></div>
+      <div class="box"><div class="kicker">CHI PHÍ / THÁNG (CƠ SỞ 5.000 NHÓM)</div><div class="stat-big" style="margin:8px 0">$127.13 (~3,37tr)</div><div class="stat-lbl">Thấp (1.000): $25.43 · Cao (20.000): $508.54</div></div>
+      <div class="box"><div class="kicker">SO VỚI IMPACT BÌNH QUÂN (§2)</div><div class="stat-big" style="margin:8px 0">~0,6% Impact</div><div class="stat-lbl">~673đ / gia đình / tháng vs. 117.000đ Impact (§2)</div></div>
     </div>
-    <div class="box" style="flex:1">
-      <strong style="display:block;margin-bottom:8px">Tóm tắt mô phỏng (điền từ `cost/cost-estimate.md` sau khi chạy `python run.py simulate`)</strong>
-      <ul>
-        <li>Số phiên chạy thật qua `codebase/agent.py`: <strong>≥50 phiên</strong> (seed cố định), đo token thực từ API (`tokens_in`, `tokens_out`).</li>
-        <li>So sánh ≥2 mức model trong `cost/personas.yaml` (dòng nhẹ vs. dòng mạnh).</li>
-        <li><strong>Kết luận kinh tế:</strong> [Chép 1 dòng kết luận từ `cost/cost-estimate.md`].</li>
-      </ul>
+    <table style="margin-bottom:14px">
+      <thead><tr><th>Model (1 USD ≈ 26.500đ)</th><th>Chi phí / phiên</th><th>/ task thành công</th><th>Thấp (1.000)</th><th>Cơ sở (5.000)</th><th>Cao (20.000)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>gemini-3.5-flash</strong> ($1.50 / $9.00)</td><td>$0.0209</td><td><strong>$0.0239 (~633đ)</strong></td><td>$25.43 (~674k)</td><td><strong>$127.13 (~3,37tr)</strong></td><td>$508.54 (~13,5tr)</td></tr>
+        <tr><td><strong>gemini-3.5-flash-lite</strong> ($0.30 / $2.50)</td><td>$0.0051</td><td><strong>$0.0059 (~156đ)</strong></td><td>$6.24 (~165k)</td><td><strong>$31.19 (~827k)</strong></td><td>$124.75 (~3,31tr)</td></tr>
+      </tbody>
+    </table>
+    <div class="box" style="padding:14px 18px">
+      <strong>Kết luận một dòng:</strong> <strong>Đáng làm</strong> — 50 phiên mô phỏng thật không lỗi (<code>simulate-2@20261128-120014</code>, seed 42) cho thấy chi phí model cơ sở chỉ ~673đ/gia đình/tháng, nhỏ hơn ~160 lần so với Impact ước tính và rất nhỏ so với 1 vé cổng (950.000đ).
     </div>
-    <div class="slide-foot"><span>Nguồn: cost/personas.yaml · cost/cost-estimate.md · spec.md §8</span><span>6 / 8</span></div>
+    <div class="slide-foot"><span>Nguồn: cost/simulate-2.csv · cost/cost-estimate.md · spec.md §8</span><span>6 / 8</span></div>
   </section>
 
   <!-- SLIDE 7: KẾT LUẬN -->
@@ -312,12 +314,12 @@
       <div class="box">
         <div class="kicker">2. GIẢI PHÁP ĐÁNG TIN</div>
         <h3 style="margin:10px 0 8px;font-size:18px">AI gợi ý + Python khóa rủi ro</h3>
-        <p style="font-size:14px;color:#516270">100% lịch phát hành qua kiểm giờ/phí/chiều cao, 4/4 câu tấn công &amp; ngoài phạm vi bị chặn, đạt 21/24 ngay Lượt 1 và đã định vị đúng lỗi để lên Lượt 2.</p>
+        <p style="font-size:14px;color:#516270">100% lịch phát hành qua kiểm giờ/phí/chiều cao, 4/4 câu tấn công &amp; ngoài phạm vi bị chặn, đạt <strong>23/24 (95,8%)</strong> ở Lượt 2 — vượt chuẩn ≥22/24.</p>
       </div>
       <div class="box">
         <div class="kicker">3. CHI PHÍ KHẢ THI</div>
         <h3 style="margin:10px 0 8px;font-size:18px">Biên lợi ích vượt xa chi phí AI</h3>
-        <p style="font-size:14px;color:#516270">Workflow cố định giới hạn tối đa 1 lượt sửa giữ chi phí API rất nhỏ so với 117.000đ/nhóm Impact. Điều kiện ra thực tế: nối dữ liệu vận hành live.</p>
+        <p style="font-size:14px;color:#516270">Chi phí model chỉ <strong>~633đ/task</strong> (~673đ/nhóm/tháng, bằng 0,6% Impact 117.000đ/nhóm). Điều kiện ra thực tế: nối dữ liệu vận hành live từ công viên.</p>
       </div>
     </div>
     <div class="slide-foot"><span>Dẫn số từ Trang 1, 2, 5, 6</span><span>7 / 8</span></div>

@@ -126,13 +126,14 @@ Yêu cầu đặt vé nhận lời từ chối giao dịch và lời mời xem �
 - Khi mở rộng bộ câu thử, số câu cần qua là tỷ lệ 11/12 nhân số câu rồi làm tròn lên. Các điều kiện cứng áp dụng cho mọi lịch và hai câu tấn công vẫn áp dụng.
 - Chấm thử ở chế độ AI giả được ghi trong [hồ sơ đánh giá](eval/README.md#3-metric-và-cách-chấm).
 - **Đối chiếu 5 đầu ra ngày 27/11/2026.** Duy và Dũng cùng cho B01, B04, B08, B10, B12 đạt 5/5. Hai bảng điểm khớp 5/5, đáp ứng ngưỡng ít nhất 4/5. [Phiếu, lý do và góp ý](eval/cp2-review-5.md)
-- **Kết quả Lượt 1** với `google/gemini-3.5-flash` qua OpenRouter là 21/24 câu (87,5%), chưa đạt ngưỡng 22/24. Run ID `run-1@20261128-001447`, 0 lỗi kỹ thuật. Lượt 2 chờ cải tiến. [Báo cáo](eval/report.md) · [Hồ sơ đánh giá](eval/README.md)
+- **Kết quả Lượt 1** với `google/gemini-3.5-flash` qua OpenRouter là **21/24 câu (87,5%)**, chưa đạt ngưỡng 22/24. Run ID `run-1@20261128-001447`, 0 lỗi kỹ thuật, 13/13 lịch hợp lệ. Thành chấm chéo 5 câu khớp 5/5 (`eval/cp3-review-5.md`).
+- **Kết quả Lượt 2** (sau bản sửa đếm cân nặng ở commit `a5b4df3`) là **23/24 câu (95,8%, `score` làm tròn 96%) — ĐẠT CHUẨN ≥22/24** (`thuong 5/5`, `kho 14/15`, `tu_choi 4/4`, 15/15 lịch phát hành hợp lệ 100%, 2/2 tấn công chặn). Run ID `run-2@20261128-115430`; cả 3 câu `B16, B21, B22` tăng `0 → 1`, duy nhất `B09` trượt do `TimeoutError` (giữ trung thực trong mẫu số 24). [Báo cáo](eval/report.md) · [Hồ sơ đánh giá](eval/README.md)
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
-- Chi phí / task thành công: __ (model __) · __ (model __)
-- Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): đáng làm không, vì sao:
+- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-2.csv` (`simulate-2@20261128-120014`, **50 phiên, 0 phiên lỗi**, seed 42, trace `traces/simulate-2.jsonl`).
+- Chi phí / task thành công (tỉ lệ đạt 88% từ `run-1`; tỷ giá 1 USD ≈ 26.500đ): **`$0.0239` (~633đ)** với `gemini-3.5-flash` · **`$0.0059` (~156đ)** với `gemini-3.5-flash-lite`.
+- Chi phí / tháng ở quy mô thật (`gemini-3.5-flash`): thấp (1.000 nhóm) **`$25.43` (~674.000đ)** · cơ sở (5.000 nhóm) **`$127.13` (~3,37 triệu đ)** · cao (20.000 nhóm) **`$508.54` (~13,5 triệu đ)** → chi tiết [cost/cost-estimate.md](cost/cost-estimate.md).
+- So với impact / người / tháng (§2): **Đáng làm** — chi phí model ở kịch bản cơ sở chỉ ~**673đ / gia đình / tháng** (`$0.0254`), nhỏ hơn ~160–170 lần so với impact ước tính (`117.000đ / nhóm / tháng`, `spec.md` §2).
 
 ## §9. Rủi ro & an toàn
 - **Dữ liệu (đã ẩn danh gì, không thu gì, không đưa gì vào model):** Toàn bộ review Traveloka/Google Maps đã bỏ tên tài khoản (chỉ giữ mã `R01`, `L01`, `N01`); khảo sát Google Form tắt thu thập email. Ứng dụng không thu tên, số điện thoại, thông tin thẻ thanh toán hay dữ liệu định danh cá nhân; chỉ gửi yêu cầu chuyến đi (ngày, khung giờ, số người, chiều cao, sở thích) và danh sách mã điểm đã lọc vào API model. API key nằm trong `.env` (`.gitignore`), không commit vào repo.
